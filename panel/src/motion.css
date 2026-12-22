@@ -48,7 +48,7 @@
 [data-motion="accordion"][open] > :not(summary) { animation: m-text 250ms var(--m-ease); }
 
 /* Toggle and focus ring: the thumb slides across, and the ring closes in around it. */
-[data-motion="toggle"] { width: 2.75rem; height: 1.5rem; border-radius: 999px; justify-content: flex-start; padding: 0 2px; }
+[data-motion="toggle"] { width: max(2.75rem, 44px); height: max(1.5rem, 24px); border-radius: 999px; justify-content: flex-start; padding: 0 2px; }
 [data-motion="toggle"] > [data-slot="checkbox-indicator"] { display: none; }
 [data-motion="toggle"]::before { content: ""; width: 1.1rem; height: 1.1rem; border-radius: 999px; background: var(--fg); transition: transform 200ms var(--m-ease); }
 [data-motion="toggle"][data-state="checked"]::before { background: var(--bg); transform: translateX(1.25rem); }

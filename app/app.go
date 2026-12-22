@@ -282,11 +282,11 @@ func (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	origin := r.Header.Get("Origin")
 	own := "http://127.0.0.1:" + strconv.Itoa(a.port)
 	if r.Header.Get("X-Deep-Focus-Api") != "1" || (origin != "" && origin != own && origin != extOrigin) {
-		refuse(w, http.StatusForbidden, "CYBERFOCUS answers its own panel only.")
+		refuse(w, http.StatusForbidden, "CyberFocus answers its own panel only.")
 		return
 	}
 	if a.crm == nil && (r.URL.Path == "/api/tasks" || r.URL.Path == "/api/task") {
-		refuse(w, http.StatusNotFound, "Tasks are not part of CYBERFOCUS on this computer.")
+		refuse(w, http.StatusNotFound, "Tasks are not part of CyberFocus on this computer.")
 		return
 	}
 	route := r.Method + " " + r.URL.Path
@@ -299,7 +299,7 @@ func (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		a.setRule(w, r)
 	case "POST /api/tabs":
 		if origin != extOrigin {
-			refuse(w, http.StatusForbidden, "Tabs are taken from the CYBERFOCUS extension only.")
+			refuse(w, http.StatusForbidden, "Tabs are taken from the CyberFocus extension only.")
 			return
 		}
 		a.tabs(w, r)
@@ -384,7 +384,7 @@ func (a *App) setFocus(w http.ResponseWriter, r *http.Request) {
 	err := save(filepath.Join(a.dir, "focus.json"), f)
 	a.mu.Unlock()
 	if err != nil {
-		refuse(w, http.StatusInternalServerError, "The block could not be saved, so a restart of CYBERFOCUS would forget it.")
+		refuse(w, http.StatusInternalServerError, "The block could not be saved, so a restart of CyberFocus would forget it.")
 		return
 	}
 	say(w, 200, a.now())
@@ -498,7 +498,7 @@ func (a *App) ackNotice(w http.ResponseWriter, r *http.Request) {
 	case a.org == nil:
 		refuse(w, http.StatusNotFound, "This computer works for no firm, so there is no notice to read.")
 	case !read(r, &in) || in.Notice != a.org.Notice:
-		refuse(w, http.StatusBadRequest, "That is not the notice in force. Open CYBERFOCUS again to read it.")
+		refuse(w, http.StatusBadRequest, "That is not the notice in force. Open CyberFocus again to read it.")
 	case team.Ack(a.dir, in.Notice, a.clock()) != nil:
 		refuse(w, http.StatusInternalServerError, "That the notice was read could not be kept. Try again.")
 	default:
@@ -508,7 +508,7 @@ func (a *App) ackNotice(w http.ResponseWriter, r *http.Request) {
 
 var closedTmpl = template.Must(template.New("closed").Parse(`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{if .On}}Closed{{else}}Open again{{end}} · CYBERFOCUS</title>
+<title>{{if .On}}Closed{{else}}Open again{{end}} · CyberFocus</title>
 <style>
 html{background:#000;color:#fff;font:1.125rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 body{margin:0;min-height:100vh;display:grid;place-items:center}
@@ -524,10 +524,10 @@ svg{display:block;width:2.5rem;height:2.5rem;margin:0 0 1.5rem}
 {{if .On}}<h1>{{.Site}} is closed</h1>
 <p>Until {{.Until}}{{if eq .Why "block"}}, for the block{{else}}, by the daily hours{{end}}.</p>
 {{if .Goal}}<p class="step">{{.Goal}}</p>{{end}}
-<a href="/">Back to CYBERFOCUS</a>
+<a href="/">Back to CyberFocus</a>
 {{else}}<h1>{{.Site}} is open again</h1>
 <p>Nothing is closed now.</p>
-{{if .Link}}<a href="{{.Link}}">Go to {{.Site}}</a>{{else}}<a href="/">Back to CYBERFOCUS</a>{{end}}{{end}}
+{{if .Link}}<a href="{{.Link}}">Go to {{.Site}}</a>{{else}}<a href="/">Back to CyberFocus</a>{{end}}{{end}}
 </main></body></html>
 `))
 

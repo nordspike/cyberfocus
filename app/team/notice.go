@@ -9,13 +9,13 @@ import (
 // and the firm sees only a report the person saves and sends. A firm may give its own words in org.json; a change to
 // what the program records or sends is a change here, and a new notice version for every firm.
 
-const noticeEN = `{firm} uses CYBERFOCUS on this computer. This notice says what it records, why, who sees it, how long it is kept and what your rights are. It is shown before anything is recorded.
+const noticeEN = `{firm} uses Deep Focus on this computer. This notice says what it records, why, who sees it, how long it is kept and what your rights are. It is shown before anything is recorded.
 
 Why. To help you keep time for focused work, to plan work and to see where working time goes. The legal basis is the legitimate interest of {firm} (GDPR Article 6(1)(f)), not your consent.
 
-What is recorded on this computer while the record is on: the app in front; in a browser with the CYBERFOCUS extension, the site and the page's title; when the computer sits idle; pauses; your answers to the check-in question; your blocks (start, length, steps, breaks). The record runs whenever it is on, also outside working hours: pause it or switch it off for private use. Never recorded: the keys you press, what a page holds, private windows, the camera or the microphone.
+What is recorded on this computer while the record is on: the app in front; in a browser with the Deep Focus extension, the site and the page's title; when the computer sits idle; pauses; your answers to the check-in question; your blocks (start, length, steps, breaks). The record runs whenever it is on, also outside working hours: pause it or switch it off for private use. Never recorded: the keys you press, what a page holds, private windows, the camera or the microphone.
 
-Pictures of the screen are off when CYBERFOCUS is installed. If you switch them on for yourself, they stay on this computer for the days Settings names (14 unless you change it), are never in a report and are never sent.
+Pictures of the screen are off when Deep Focus is installed. If you switch them on for yourself, they stay on this computer for the days Settings names (14 unless you change it), are never in a report and are never sent.
 
 Where it stays: in a folder on this computer. The program sends nothing anywhere.
 
@@ -25,11 +25,11 @@ How long: on this computer until you delete it (deleting a day's file deletes th
 
 Your rights: you may pause the record or switch it off under Week. You may ask {firm} for a copy of what it holds about you, ask for it to be corrected or deleted, and object to the processing. You may complain to the Estonian Data Protection Inspectorate (Andmekaitse Inspektsioon, www.aki.ee). Questions: {contact}.`
 
-const noticeET = `{firm} kasutab selles arvutis rakendust CYBERFOCUS. See teade selgitab, mida rakendus salvestab, miks, kes andmeid näeb, kui kaua neid hoitakse ja millised on Teie õigused. Teade kuvatakse enne, kui midagi salvestatakse.
+const noticeET = `{firm} kasutab selles arvutis rakendust Deep Focus. See teade selgitab, mida rakendus salvestab, miks, kes andmeid näeb, kui kaua neid hoitakse ja millised on Teie õigused. Teade kuvatakse enne, kui midagi salvestatakse.
 
 Eesmärk. Aidata Teil hoida aega keskendunud tööks, planeerida tööd ja näha, kuhu tööaeg kulub. Õiguslik alus on tööandja ({firm}) õigustatud huvi (isikuandmete kaitse üldmääruse artikli 6 lõike 1 punkt f), mitte Teie nõusolek.
 
-Mida selles arvutis salvestatakse, kui salvestamine on sisse lülitatud: esiplaanil olev rakendus; CYBERFOCUSe laiendiga brauseris veebisait ja lehe pealkiri; millal arvutit ei kasutata; pausid; Teie vastused korduvale küsimusele „Mida Te tegite?“; Teie fookusplokid (algus, pikkus, sammud, pausid). Salvestamine toimub alati, kui see on sisse lülitatud, ka väljaspool tööaega: isiklikuks kasutuseks peatage see või lülitage see välja. Kunagi ei salvestata vajutatud klahve, veebilehe sisu, privaatseid aknaid, kaamerat ega mikrofoni.
+Mida selles arvutis salvestatakse, kui salvestamine on sisse lülitatud: esiplaanil olev rakendus; Deep Focuse laiendiga brauseris veebisait ja lehe pealkiri; millal arvutit ei kasutata; pausid; Teie vastused korduvale küsimusele „Mida Te tegite?“; Teie fookusplokid (algus, pikkus, sammud, pausid). Salvestamine toimub alati, kui see on sisse lülitatud, ka väljaspool tööaega: isiklikuks kasutuseks peatage see või lülitage see välja. Kunagi ei salvestata vajutatud klahve, veebilehe sisu, privaatseid aknaid, kaamerat ega mikrofoni.
 
 Ekraanipildid on paigaldamisel välja lülitatud. Kui Te lülitate need enda jaoks sisse, jäävad need sellesse arvutisse seadetes määratud päevadeks (vaikimisi 14), ei satu kunagi aruandesse ja neid ei saadeta kuhugi.
 

@@ -1,42 +1,19 @@
 # CYBERFOCUS
 
-**Block the noise. Own your week.**
+**Open it. A focus block starts. Your distractions close.**
 
-A local-first focus app for macOS and Windows. During a block it closes the sites on
-your list, keeps a full-screen break, records where the hours went, and writes a
-Sunday report. Notes, music and tasks live in the same panel. No account. No cloud.
-No telemetry.
+For macOS and Windows. **€8.88 once**, every update included. No account, no cloud.
 
-Source open under AGPL-3.0. Prebuilt install **€8.88 once**, yours for life.
+## Start in 3 steps
 
-Product page: **https://nordspike.com/cyberfocus**
-Restore a purchase: **https://nordspike.com/cyberfocus/restore**
-Creator links: **https://nordspike.com/cyberfocus/affiliates**
+1. **Buy and download** at https://nordspike.com/cyberfocus (card or Apple Pay). The
+   download page picks your system. Bought before? https://nordspike.com/cyberfocus/restore
+2. **Open it.** macOS: unzip, drag `CyberFocus.app` to Applications, right-click it, Open
+   (the build is unsigned). Windows: unzip, run `CyberFocus.exe`.
+3. **Press Enter four times.** A short tour lights up the screen; its last Enter starts
+   your first 60 minute block.
 
----
-
-## Install (2 steps)
-
-**1. Get the install (€8.88 once)**
-Open https://nordspike.com/cyberfocus and pay €8.88. Stripe sends you to the download
-page. Press the one install button; it detects macOS or Windows and picks the right build.
-
-**2. Open it**
-- **macOS**: unzip, drag `CyberFocus.app` to Applications, open it. The browser
-  extension is installed from the app's Settings screen.
-- **Windows**: unzip, run `CyberFocus.exe`. It starts with Windows and opens its panel.
-
-The panel is also at `http://127.0.0.1:47800/` while the app runs.
-
-First run: open **Settings** to turn on start at login and check for updates, then
-open **Blocking** and add the first sites. Press the big button on **Today** to start
-a 50 minute block.
-
-### Updates
-
-In the app: **Settings → Updates → Check now**. Updates come from the public GitHub
-Releases page (the app checks the latest release and swaps the binary). No account,
-no email, no background service. Builds are unsigned for now and the app says so.
+From then on a block starts each time CyberFocus opens. Settings, On opening, turns that off.
 
 ---
 
@@ -54,6 +31,8 @@ Eight screens, one local panel, white on black:
 | **Tasks** | Open tasks from your own CRM (read only) |
 | **Settings** | Start at login, updates, diagnostics, which copy runs |
 | **Guide** | The manual inside the app |
+
+**Updates:** Settings, Updates, Check now. Builds are unsigned for now and the app says so.
 
 **How blocking works:** macOS uses the browser extension plus the app. Windows uses
 a local proxy gate that closes the sites in every browser (no admin needed). The
@@ -85,9 +64,10 @@ Release artifacts (CI or local): `sh scripts/build_release.sh v1.0.0` builds
 
 ## Licence and price
 
-- **Source: AGPL-3.0.** Read it, audit it, modify it, build it yourself.
-- **Prebuilt install: €8.88 once.** One payment, no subscription, every update included.
-- **Commercial licence** (for teams that cannot use AGPL): `hello@nordspike.com`.
+- **Source: AGPL-3.0.** Use it, audit it, modify it, self-host it.
+- **Prebuilt app: €8.88 once** at https://nordspike.com/cyberfocus. No subscription,
+  every update included. The source stays public, so you can build it yourself.
+- **Commercial licence** (for teams that cannot use AGPL): `info@nordspike.com`.
 
 ## Status
 
@@ -97,5 +77,5 @@ team reports.
 
 ---
 
-*CYBERFOCUS was previously called Deep Focus. v0.1.1 shows CYBERFOCUS in the app window; the local data folder keeps the old
-name so existing data is not lost.*
+*CyberFocus was previously called Deep Focus. The app's local data folder keeps the
+old name so existing data is not lost.*

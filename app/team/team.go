@@ -1,4 +1,4 @@
-// Package team is CYBERFOCUS on a firm's computers, as far as the free pilot goes (P0): the company build's org.json,
+// Package team is Deep Focus on a firm's computers, as far as the free pilot goes (P0): the company build's org.json,
 // the staff notice and its reading, the check-in's start on a new computer, and a filed block's numbers for the record.
 // Nothing here sends anything anywhere. It has its own line ceiling (panel/scripts/measure.mjs), apart from the program's.
 package team
@@ -110,7 +110,7 @@ func Adopt(exeDir, dataDir string) (Org, bool, string) {
 	if os.MkdirAll(dataDir, 0o700) != nil || save(filepath.Join(dataDir, file), found) != nil {
 		return kept, ok, "The firm's org.json could not be kept in the data folder."
 	}
-	return found, true, "CYBERFOCUS works for " + found.Name + " on this computer (notice " + strconv.Itoa(found.Notice) + ")."
+	return found, true, "CyberFocus works for " + found.Name + " on this computer (notice " + strconv.Itoa(found.Notice) + ")."
 }
 
 // The reading of the notice: the newest version read on this computer, and when.
@@ -153,7 +153,7 @@ func View(o Org, read bool) Shown {
 	return Shown{Name: o.Name, Contact: o.Contact, Notice: o.Notice, EN: en, ET: et, Acked: read, Tasks: o.CRM != ""}
 }
 
-// Existing says whether CYBERFOCUS ran on this computer before: a name, a record, the lines or the check-in's settings.
+// Existing says whether Deep Focus ran on this computer before: a name, a record, the lines or the check-in's settings.
 func Existing(dataDir string) bool {
 	for _, name := range []string{"who.json", "state.json", "checkin.json"} {
 		if _, err := os.Stat(filepath.Join(dataDir, name)); err == nil {

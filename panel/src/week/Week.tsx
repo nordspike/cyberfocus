@@ -154,7 +154,7 @@ function RecordSwitch({ program, now }: { program: Program; now: number }) {
   )
 }
 
-const NOT_ONE = "That file is not a CYBERFOCUS report."
+const NOT_ONE = "That file is not a CyberFocus report."
 const BLOCK_ROW = (b: BlockRecord) =>
   [`${shortDay(b.day)}, ${clockAt(b.started)}`, hm(b.min * 60), `${plural(b.steps, "step")}, ${pluralOrNo(b.breaks, "break")}`, b.end, b.goal]
     .filter(Boolean)
@@ -434,7 +434,7 @@ export function Week({ program, ask, blocks: own, lines, now, save, report, onRe
             )}
             {gaps.slice(0, 5).map((g) => (
               <p key={g.from} className="text-muted-foreground">
-                CYBERFOCUS was not running: {fromTo(g)}.
+                CyberFocus was not running: {fromTo(g)}.
               </p>
             ))}
           </section>

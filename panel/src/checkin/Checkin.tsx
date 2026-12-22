@@ -13,7 +13,7 @@ const ANSWER_MAX = 500
 
 const errorOf = (data: unknown) => {
   const error = (data as { error?: unknown } | null)?.error
-  return typeof error === "string" ? error : "CYBERFOCUS could not do that."
+  return typeof error === "string" ? error : "CyberFocus could not do that."
 }
 
 type AskProps = { ask: Ask; asked: Asked; os: string; onDone: () => void; onStale?: () => void }
@@ -183,7 +183,7 @@ export function CheckinSettings({ ask, os, now, Row }: { ask: Ask; os: string; n
                 ))}
               </select>
               <select aria-label="How it asks" value={k.set.show} onChange={(e) => set({ show: e.target.value as CheckSet["show"] })} className={`max-w-full ${FIELD}`}>
-                <option value="quiet">In CYBERFOCUS only</option>
+                <option value="quiet">In CyberFocus only</option>
                 <option value="window">{pop}</option>
                 <option value="sound">{pop} and a sound</option>
               </select>
@@ -216,7 +216,7 @@ export function CheckinSettings({ ask, os, now, Row }: { ask: Ask; os: string; n
             </span>
             <span className={QUIET}>
               The pictures stay on this computer. They are in no report and are sent nowhere. None is taken of a private app or a private window.
-              {os === "darwin" && " On a Mac they show other apps only once CYBERFOCUS is allowed under Screen Recording in System Settings."}
+              {os === "darwin" && " On a Mac they show other apps only once CyberFocus is allowed under Screen Recording in System Settings."}
             </span>
             <span className="flex flex-wrap gap-2">
               <Button variant="outline" aria-expanded={open} onClick={() => setOpen(!open)}>

@@ -18,12 +18,12 @@ export function Page({ title, aside, children }: { title: string; aside?: ReactN
 /** What a screen says in place of its content when the program is not there to ask. */
 export function Absent({ reach, what }: { reach: "none" | "down" | "wait" | "up"; what: string }) {
   if (reach === "none") {
-    return <p className="text-muted-foreground">This page is not served by the CYBERFOCUS app, so there is no {what} here.</p>
+    return <p className="text-muted-foreground">This page is not served by the CyberFocus app, so there is no {what} here.</p>
   }
   if (reach === "down") {
     return (
-      <p role="alert">CYBERFOCUS does not answer. Open the CYBERFOCUS app again, then reload this page.</p>
+      <p role="alert">CyberFocus does not answer. Open the CyberFocus app again, then reload this page.</p>
     )
   }
-  return <p className="text-muted-foreground">Asking CYBERFOCUS.</p>
+  return <p className="text-muted-foreground">Asking CyberFocus.</p>
 }

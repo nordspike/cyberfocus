@@ -1,4 +1,4 @@
-# Fixing CYBERFOCUS
+# Fixing Deep Focus
 
 For a second person working on the code. Using the app needs none of this: see "On an
 employee's PC (Windows)" in the README.
@@ -30,7 +30,7 @@ employee's PC (Windows)" in the README.
 
 A change to the panel needs `npm run check`. A change to the program (`app/`) needs both.
 
-## Try your change without touching your own CYBERFOCUS
+## Try your change without touching your own Deep Focus
 
 Your installed copy keeps your record, notes and settings. A copy you build runs beside it on
 its own port with its own folder, and never reads or writes yours:

@@ -507,22 +507,30 @@ func (r *Recorder) PrivateList() []string {
 	return append([]string{}, r.set.Private...)
 }
 
-// ownMark ends the title of every page of the panel (App.tsx).
-const ownMark = "· CYBERFOCUS"
+// ownMark ends the title of every page of the panel (App.tsx). oldMark ended it before the name was CyberFocus
+// (22 Dec 2026): a window still showing that panel is the app's own all the same.
+const ownMark, oldMark = "· CyberFocus", "· Deep Focus"
 
-// own names CYBERFOCUS' own window as what it is. A browser draws it, in a window of its own whose profile no extension
+// own names Deep Focus' own window as what it is. A browser draws it, in a window of its own whose profile no extension
 // lives in, or as a tab: left as that browser's, its minutes would read as time in a browser on a site nobody knows.
 // It is told by the page's title, at the end or before the name a browser adds. The title itself is not kept.
 func own(f Front) Front {
 	if !isOwn(f) {
 		return f
 	}
-	return Front{Name: "CYBERFOCUS", ID: "deep focus", Pid: f.Pid}
+	return Front{Name: "CyberFocus", ID: "deep focus", Pid: f.Pid}
 }
 
 func isOwn(f Front) bool {
-	return browserKey(f.ID, f.Name) != "" &&
-		(strings.HasSuffix(f.Title, ownMark) || strings.Contains(f.Title, ownMark+" - ") || strings.Contains(f.Title, ownMark+" — "))
+	if browserKey(f.ID, f.Name) == "" {
+		return false
+	}
+	for _, mark := range []string{ownMark, oldMark} {
+		if strings.HasSuffix(f.Title, mark) || strings.Contains(f.Title, mark+" - ") || strings.Contains(f.Title, mark+" — ") {
+			return true
+		}
+	}
+	return false
 }
 
 // showsPanel says whether a program holds the panel's own window now. That window has no tabs, so its title is the
@@ -537,7 +545,7 @@ func showsPanel(sys System, pid int, at string) bool {
 	wins, _ := lister.Windows()
 	return slices.ContainsFunc(wins, func(w Front) bool {
 		t := strings.TrimPrefix(w.Title, "http://")
-		return w.Pid == pid && (strings.HasSuffix(t, ownMark) || strings.HasPrefix(t, at) && !strings.Contains(t, " - ") && !strings.Contains(t, " — "))
+		return w.Pid == pid && (strings.HasSuffix(t, ownMark) || strings.HasSuffix(t, oldMark) || strings.HasPrefix(t, at) && !strings.Contains(t, " - ") && !strings.Contains(t, " — "))
 	})
 }
 

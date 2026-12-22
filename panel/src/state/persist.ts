@@ -99,6 +99,7 @@ export function parse(text: string): State | null {
   // A state saved while there was a white theme names one. There is one look now, so the name is dropped, not refused.
   const kept: Loose = { ...v, music, rest }
   delete kept.theme
+  if (!isFlag(kept.auto)) delete kept.auto
   return kept as State
 }
 

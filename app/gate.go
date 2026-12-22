@@ -81,12 +81,12 @@ func (a *App) gate(w http.ResponseWriter, r *http.Request) {
 	c, rule, _ := a.closed(a.clock())
 	site := siteOf(host, rule.Sites)
 	if site == "" || (port != "443" && port != "80") || (!tunnel && r.URL.Scheme != "http") {
-		http.Error(w, "CYBERFOCUS passes on the listed sites only.", http.StatusForbidden)
+		http.Error(w, "CyberFocus passes on the listed sites only.", http.StatusForbidden)
 		return
 	}
 	if c.On {
 		if tunnel {
-			http.Error(w, site+" is closed by CYBERFOCUS.", http.StatusForbidden)
+			http.Error(w, site+" is closed by CyberFocus.", http.StatusForbidden)
 			return
 		}
 		http.Redirect(w, r, "http://127.0.0.1:"+strconv.Itoa(a.port)+"/closed?site="+site, http.StatusTemporaryRedirect)
@@ -94,12 +94,12 @@ func (a *App) gate(w http.ResponseWriter, r *http.Request) {
 	}
 	hj, ok := w.(http.Hijacker)
 	if !ok {
-		http.Error(w, "CYBERFOCUS could not pass this on.", http.StatusInternalServerError)
+		http.Error(w, "CyberFocus could not pass this on.", http.StatusInternalServerError)
 		return
 	}
 	up, err := a.dial(net.JoinHostPort(host, port))
 	if err != nil {
-		http.Error(w, "CYBERFOCUS could not reach "+site+".", http.StatusBadGateway)
+		http.Error(w, "CyberFocus could not reach "+site+".", http.StatusBadGateway)
 		return
 	}
 	for _, h := range []string{"X-Deep-Focus", "X-Deep-Focus-Build", "X-Deep-Focus-Built", "X-Deep-Focus-Shown"} {
@@ -111,7 +111,7 @@ func (a *App) gate(w http.ResponseWriter, r *http.Request) {
 		r.Header.Del("Proxy-Connection")
 		if r.Write(up) != nil {
 			up.Close()
-			http.Error(w, "CYBERFOCUS could not reach "+site+".", http.StatusBadGateway)
+			http.Error(w, "CyberFocus could not reach "+site+".", http.StatusBadGateway)
 			return
 		}
 	}
@@ -245,7 +245,7 @@ func (a *App) prove(w http.ResponseWriter, tunnel bool) {
 		a.note("The gate's proof could not be kept: " + err.Error())
 	}
 	if tunnel {
-		http.Error(w, "CYBERFOCUS heard this browser. Open http://"+checkHost+"/ to see the page.", http.StatusForbidden)
+		http.Error(w, "CyberFocus heard this browser. Open http://"+checkHost+"/ to see the page.", http.StatusForbidden)
 		return
 	}
 	h := w.Header()
@@ -253,12 +253,12 @@ func (a *App) prove(w http.ResponseWriter, tunnel bool) {
 	h.Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'")
 	io.WriteString(w, `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Checked · CYBERFOCUS</title>
+<title>Checked · CyberFocus</title>
 <style>html{background:#000;color:#fff;font:1.125rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 body{margin:0;min-height:100vh;display:grid;place-items:center}main{max-width:34rem;padding:2rem}
 h1{font-size:2rem;line-height:1.2;margin:0 0 .5rem}p{color:#a3a3a3}</style></head><body><main>
-<h1>This browser obeys CYBERFOCUS</h1>
-<p>The listed sites close in it. Close this tab; CYBERFOCUS shows the gate as proven.</p>
+<h1>This browser obeys CyberFocus</h1>
+<p>The listed sites close in it. Close this tab; CyberFocus shows the gate as proven.</p>
 </main></body></html>
 `)
 }

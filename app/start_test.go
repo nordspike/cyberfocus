@@ -21,7 +21,7 @@ type startRun struct {
 
 func startApp(t *testing.T) *startRun {
 	t.Helper()
-	home := filepath.Join(t.TempDir(), "CYBERFOCUS", "app")
+	home := filepath.Join(t.TempDir(), "Deep Focus", "app")
 	if err := os.MkdirAll(home, 0o700); err != nil {
 		t.Fatal(err)
 	}
@@ -60,7 +60,7 @@ func TestAnInstalledCopyPutsItselfInTheStartMenuOnce(t *testing.T) {
 	s.takePlace(s.home, 200)
 	// The launcher lies beside the program's own place, not in it, so it hands over the way a download does.
 	at := launcher(s.home)
-	if filepath.Dir(at) != filepath.Dir(s.home) || filepath.Base(at) != "CYBERFOCUS.exe" {
+	if filepath.Dir(at) != filepath.Dir(s.home) || filepath.Base(at) != "Deep Focus.exe" {
 		t.Fatalf("the launcher is at %q", at)
 	}
 	if got, _ := os.ReadFile(at); string(got) != "the program" {

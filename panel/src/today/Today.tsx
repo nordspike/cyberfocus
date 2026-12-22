@@ -47,11 +47,13 @@ export function Today({ state, now, note, music, program, extension, own, dispat
           {NOTES[note]}
         </p>
       )}
-      <ClosedLine program={program} extension={extension} own={own} now={now} carry={music.can ? "" : carryLink(state)} />
-      <Lines lines={state.lines} keys={state.keys} dispatch={dispatch} notify={notify} onStart={onStart} />
-      {/* The cue, as Atomic Habits stacks it on what he already does. */}
+      <div data-tour="closed">
+        <ClosedLine program={program} extension={extension} own={own} now={now} carry={music.can ? "" : carryLink(state)} />
+      </div>
+      <div data-tour="lines">
+        <Lines lines={state.lines} keys={state.keys} dispatch={dispatch} notify={notify} onStart={onStart} />
+      </div>
       <section aria-label="Cue" className="grid gap-3 rounded-lg border px-4 py-3">
-        <p className="text-lg">After I sit down and open CYBERFOCUS, I start a block.</p>
         {missed && <p>Yesterday was missed. Today's block can be 25 minutes.</p>}
         <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <Button id="start-block" size="lg" data-motion="press" onClick={onStart}>

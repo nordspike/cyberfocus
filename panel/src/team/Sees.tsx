@@ -30,7 +30,7 @@ const STATES: [string, string][] = [
   ["paused", "Paused"],
   ["asleep", "Asleep"],
   ["off", "Computer off"],
-  ["norun", "CYBERFOCUS not running"],
+  ["norun", "CyberFocus not running"],
   ["recoff", "Record off"],
 ]
 const LETTERS: Record<string, string> = { a: "active", i: "idle", p: "paused", z: "asleep", o: "off", n: "not running" }

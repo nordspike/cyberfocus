@@ -89,7 +89,7 @@ export function Task({ task, ask, when, today, onTask, onToday, onBack, notify }
           return
         }
         const error = (a.data as { error?: unknown } | null)?.error
-        notify(typeof error === "string" ? error : "CYBERFOCUS could not do that.")
+        notify(typeof error === "string" ? error : "CyberFocus could not do that.")
         // The CRM's text is no longer the one shown here: it is read again.
         if (a.status === 409 && "tick" in what) return ask("/api/task", { id: task.id }).then((b) => void (b.ok && onTask(b.data as OneTask)))
       })

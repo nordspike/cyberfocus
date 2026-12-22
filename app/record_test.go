@@ -915,7 +915,7 @@ func TestAWeekIsReadFromTheFiles(t *testing.T) {
 	}
 }
 
-// CYBERFOCUS' own window is drawn by a browser, in a profile no extension lives in. The record names it as what it is:
+// Deep Focus' own window is drawn by a browser, in a profile no extension lives in. The record names it as what it is:
 // its minutes are not that browser's, and nobody is told a site in it is "not known".
 func TestTheProgramsOwnWindowIsNamedDeepFocus(t *testing.T) {
 	r, sys, dir := recOn(t)
@@ -929,33 +929,33 @@ func TestTheProgramsOwnWindowIsNamedDeepFocus(t *testing.T) {
 		return l
 	}
 	// A window of its own shows the page's title and nothing more: here a block's, which holds the step.
-	sys.front = Front{Name: "msedge", ID: "msedge.exe", Title: "12 min · write the offer · CYBERFOCUS", Pid: 7}
+	sys.front = Front{Name: "msedge", ID: "msedge.exe", Title: "12 min · write the offer · Deep Focus", Pid: 7}
 	r.Look(clock(day, "09:00:05"), sys)
 	r.Look(clock(day, "09:02:00"), sys)
-	if l := last(); l.App != "CYBERFOCUS" || l.ID != "deep focus" || l.Title != "" {
+	if l := last(); l.App != "CyberFocus" || l.ID != "deep focus" || l.Title != "" {
 		t.Errorf("the own window's line = %+v", l)
 	}
 	if got := kinds(fileLines(t, dir, day)); strings.Contains(got, "tab") {
 		t.Errorf("a site was told for the own window: kinds = %q", got)
 	}
 	// The same page as a tab: the browser adds its own name after the title.
-	for _, title := range []string{"Today · CYBERFOCUS - Google Chrome", "Notes · CYBERFOCUS — Mozilla Firefox"} {
+	for _, title := range []string{"Today · CyberFocus - Google Chrome", "Notes · Deep Focus — Mozilla Firefox", "Week · CyberFocus"} {
 		sys.front = Front{Name: "chrome", ID: "chrome.exe", Title: title, Pid: 8}
 		r.Look(clock(day, "09:02:05"), sys)
-		if l := last(); l.App != "CYBERFOCUS" {
+		if l := last(); l.App != "CyberFocus" {
 			t.Errorf("%q: the line = %+v", title, l)
 		}
 	}
-	// Any other page in that browser is the browser's, and so is a title that only names CYBERFOCUS somewhere.
-	sys.front = Front{Name: "msedge", ID: "msedge.exe", Title: "Music · CYBERFOCUS playlist - Microsoft Edge", Pid: 7}
+	// Any other page in that browser is the browser's, and so is a title that only names Deep Focus somewhere.
+	sys.front = Front{Name: "msedge", ID: "msedge.exe", Title: "Music · Deep Focus playlist - Microsoft Edge", Pid: 7}
 	r.Look(clock(day, "09:02:10"), sys)
 	if l := last(); l.App != "msedge" || l.Title != "" {
 		t.Errorf("another page's line = %+v", l)
 	}
 	// A program that is no browser keeps its name, whatever its title ends with.
-	sys.front = Front{Name: "notepad", ID: "notepad.exe", Title: "plan · CYBERFOCUS", Pid: 9}
+	sys.front = Front{Name: "notepad", ID: "notepad.exe", Title: "plan · Deep Focus", Pid: 9}
 	r.Look(clock(day, "09:02:15"), sys)
-	if l := last(); l.App != "notepad" || l.Title != "plan · CYBERFOCUS" {
+	if l := last(); l.App != "notepad" || l.Title != "plan · Deep Focus" {
 		t.Errorf("the editor's line = %+v", l)
 	}
 }

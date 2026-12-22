@@ -1,4 +1,4 @@
-# CYBERFOCUS — brand
+# Deep Focus — brand
 
 **Palette:** ink `#050505` · white `#FAFAFA` · blazer pink `#FF2D95` · deep pink `#B3125F`. No cyan/violet/green. Glow only in the darkness (low-opacity pink radial).
 

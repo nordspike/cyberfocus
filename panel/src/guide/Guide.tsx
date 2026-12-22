@@ -1,6 +1,8 @@
+import { Compass } from "lucide-react"
 import { Fragment } from "react"
 import type { ReactNode } from "react"
 
+import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
 import { onMac } from "@/lib/keys"
 import { Page } from "@/shell/Page"
@@ -25,7 +27,7 @@ function Part({ id, title, children }: { id: string; title: string; children: Re
 }
 
 /** How the app is used, in the app: a few lines for the day, for each screen that needs words, and for this computer. */
-export function Guide() {
+export function Guide({ onTour }: { onTour: () => void }) {
   const mac = onMac()
   return (
     <Page
@@ -37,12 +39,22 @@ export function Guide() {
       }
     >
       <div className="grid max-w-[44rem] gap-8 leading-relaxed">
+        <p>
+          <Button variant="outline" size="lg" onClick={onTour}>
+            <Compass />
+            Take the tour
+          </Button>
+        </p>
         <Part id="day" title="The day">
           <p>
             Today holds three lines at most: the steps that matter today. <Kbd>L</Kbd> puts the caret in the line field, and Enter adds the line.
           </p>
           <p>
             <Kbd>B</Kbd> starts a block on one step. For as long as it runs, the sites and apps on your Blocking list are closed.
+          </p>
+          <p>
+            A block also starts each time CyberFocus opens, on your first open line, unless Settings, On opening, is off. A reload is no opening, and a
+            block that runs is kept.
           </p>
           <p>
             <Kbd>B</Kbd> or Enter opens the ritual: what you will do and for how long, the first two minutes, the room. Enter goes from step to
@@ -78,7 +90,7 @@ export function Guide() {
         <Part id="blocking" title="Blocking">
           <p>One list of sites and apps. It is closed in every block, and in daily hours if you set them.</p>
           <p>
-            On Windows the listed sites are closed in every browser by CYBERFOCUS itself, once a browser has proved it. Until then the CYBERFOCUS
+            On Windows the listed sites are closed in every browser by CyberFocus itself, once a browser has proved it. Until then the CyberFocus
             extension, added once to a browser, closes them. Blocking says how, in three steps.
           </p>
           <p>A listed app is asked to quit, and is not asked to save first: list only what holds no work.</p>
@@ -108,8 +120,8 @@ export function Guide() {
           <p>Settings says under Version whether this copy is up to date, and Check now asks at once.</p>
         </Part>
         <Part id="windows" title="On Windows">
-          <p>CYBERFOCUS opens when you sign in, for as long as Start at login is on in Settings.</p>
-          <p>To keep it on the taskbar: open Start, type CYBERFOCUS, right-click it and choose Pin to taskbar.</p>
+          <p>CyberFocus opens when you sign in, for as long as Start at login is on in Settings.</p>
+          <p>To keep it on the taskbar: open Start, type CyberFocus, right-click it and choose Pin to taskbar.</p>
           <p>A second start opens a second window. Close the one you do not need: both show the same lines.</p>
         </Part>
         <Part id="trouble" title="When a part does not work">

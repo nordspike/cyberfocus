@@ -65,7 +65,7 @@ export function Tasks({ ask, reach, lines, now, dispatch, notify }: Props) {
       .then((a) => {
         const error = (a.data as { error?: unknown } | null)?.error
         if (a.ok) take(a.data as TaskList)
-        else notify(typeof error === "string" ? error : "CYBERFOCUS could not do that.")
+        else notify(typeof error === "string" ? error : "CyberFocus could not do that.")
       })
       .catch(() => notify(SILENT))
       .finally(() => setBusy(false))
@@ -77,7 +77,7 @@ export function Tasks({ ask, reach, lines, now, dispatch, notify }: Props) {
       .then((a) => {
         const error = (a.data as { error?: unknown } | null)?.error
         if (a.ok) setOpen(a.data as OneTask)
-        else notify(typeof error === "string" ? error : "CYBERFOCUS could not do that.")
+        else notify(typeof error === "string" ? error : "CyberFocus could not do that.")
       })
       .catch(() => notify(SILENT))
       .finally(() => setBusy(false))

@@ -225,7 +225,7 @@ it("sets one alarm of half a minute, and looks at once when it is installed or t
 })
 
 it("reloads the panel's open pages when it is put in or renewed, so they learn of it, and at no other time", async () => {
-  const open: Tab[] = [...TABS, { id: 7, windowId: 1, active: false, url: `${APP}/#blocking`, title: "Blocking · CYBERFOCUS" }]
+  const open: Tab[] = [...TABS, { id: 7, windowId: 1, active: false, url: `${APP}/#blocking`, title: "Blocking · CyberFocus" }]
   for (const [reason, reloads] of [["install", [7]], ["update", [7]], ["chrome_update", []]] as const) {
     const b = browser(open)
     b.fire("installed", { reason })

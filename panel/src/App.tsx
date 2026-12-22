@@ -30,6 +30,8 @@ import { useSlim } from "@/shell/useSlim"
 import { useSound } from "@/shell/useSound"
 import { NAMES, screenOf, SCREENS } from "@/shell/screens"
 import type { Screen } from "@/shell/screens"
+import { Tour } from "@/shell/Tour"
+import type { Stop } from "@/shell/Tour"
 import { Welcome } from "@/shell/Welcome"
 import { Settings } from "@/settings/Settings"
 import { BLOCK_MIN, finishBlock, startBlock } from "@/state/block"
@@ -37,7 +39,7 @@ import type { Start } from "@/state/block"
 import { counts, missedYesterday, streak } from "@/state/streak"
 import { carryLink } from "@/state/carry"
 import type { Carried } from "@/state/carry"
-import type { Action, State } from "@/state/types"
+import type { Action, Line, State } from "@/state/types"
 import { useStore } from "@/state/useStore"
 import { Tasks } from "@/tasks/Tasks"
 import { FirmNotice } from "@/team/Notice"
@@ -57,9 +59,9 @@ export type AppProps = {
   carried?: Carried
   /** The program on this computer, or null when it does not serve this page. Tests pass their own. */
   ask?: Ask | null
-  /** The version of the CYBERFOCUS extension in this browser, or null without it. Tests pass their own. */
+  /** The version of the CyberFocus extension in this browser, or null without it. Tests pass their own. */
   extension?: string | null
-  /** CYBERFOCUS' own window: no browser, so it takes no extension. Tests pass their own. */
+  /** CyberFocus' own window: no browser, so it takes no extension. Tests pass their own. */
   own?: boolean
   /** Hands a file to the browser to keep. Tests pass their own. */
   saveFile?: SaveFile
@@ -69,6 +71,8 @@ export type AppProps = {
   reload?: () => void
   /** Plays the chime at a block's end. Tests pass their own. */
   chime?: Chime
+  /** This window's own storage, which a reload keeps and a new window starts without. Tests pass their own. */
+  session?: Storage | null
 }
 
 const pageReload = () => window.location.reload()
@@ -77,7 +81,30 @@ const CARRIED: Record<Exclude<Carried, null>, string> = {
   taken: "The lines and blocks from the old copy are here.",
   kept: "The app already holds lines or blocks, so nothing was taken from the old copy.",
   unread: "The old copy's lines could not be read, so nothing was taken.",
-  moved: "The lines and blocks CYBERFOCUS kept on this computer are here.",
+  moved: "The lines and blocks CyberFocus kept on this computer are here.",
+}
+
+/** The first look around Today, after the first run or from the Guide. The last stop starts the block. */
+const STOPS: Stop[] = [
+  { at: "[data-tour=closed]", title: "What closes", text: "Your distracting sites and apps. They close while a block runs. Blocking holds the list." },
+  { at: "[data-tour=lines]", title: "Today's steps", text: "Three at most. A block works on the first open one." },
+  { at: "[data-tour=rail]", title: "Every screen", text: "Week shows where your hours went. Each screen has its number key." },
+  { at: "#start-block", title: "Start", text: "One step, one block. CyberFocus starts one each time it opens: Settings turns that off." },
+]
+const OPENED = "cyberfocus.opened"
+
+/** The step a block takes without asking: the first open line, or deep work when no line is fit to be one. */
+const quickGoal = (lines: Line[], now: number) => {
+  const line = lines.find((l) => !l.done)?.text ?? ""
+  return startBlock(line, now) ? line : "Deep work"
+}
+
+const pageSession = () => {
+  try {
+    return window.sessionStorage
+  } catch {
+    return null // No storage: no window is an opening, so nothing starts by itself.
+  }
 }
 
 const pageOrigin = () => (window.location.protocol === "file:" ? null : window.location.origin)
@@ -106,6 +133,7 @@ export function App({
   wallpaper = realWallpaper,
   reload = pageReload,
   chime = realChime,
+  session = pageSession(),
 }: AppProps) {
   const keep = useCallback((s: State) => void ask?.("/api/state", { state: s }, true).catch(() => {}), [ask])
   const { state, now, note, filedOnLoad, dispatch } = useStore(storage, clock, keep)
@@ -154,6 +182,9 @@ export function App({
   const noticing = team?.acked === false && state.block === null
   const noTasks = team !== undefined && !team.tasks
   const greeting = program.status?.fresh === true && state.block === null && !noticing
+  // The tour follows the first run, and comes again from the Guide.
+  const [touring, setTouring] = useState(false)
+  const tour = touring && state.block === null && !greeting && !noticing
 
   // An update puts a newer copy of the program behind this page. Its panel is loaded once no block is running
   // and every word of a note has reached the program.
@@ -170,7 +201,7 @@ export function App({
   }, [build, inBlock, unsaved, reload])
 
   // Single keys: never inside a field, never with Cmd, Ctrl or Alt, never over a dialog or a block.
-  const idle = open === null && state.block === null && !greeting && !reward && !noticing
+  const idle = open === null && state.block === null && !greeting && !reward && !noticing && !tour
   const { toggle, next, hush, back } = music
   useEffect(() => {
     if (!state.keys || !idle) return
@@ -241,7 +272,7 @@ export function App({
 
   useEffect(() => {
     // Every title ends the same way: the program tells its own window by it (record.go).
-    document.title = `${state.block ? blockTitle(state.block, now) : NAMES[screen]} · CYBERFOCUS`
+    document.title = `${state.block ? blockTitle(state.block, now) : NAMES[screen]} · CyberFocus`
   }, [state.block, now, screen])
 
   // The program closes the sites, so it is told the block's end and its step, and told again when either changes.
@@ -292,6 +323,30 @@ export function App({
   }
   // Never miss twice: said until today's first block.
   const missed = missedYesterday(state.blocks, now) && !state.blocks.some((b) => b.day === state.day)
+  const quick = () => dispatch({ t: "block/start", goal: quickGoal(state.lines, now), len: missed ? 25 : BLOCK_MIN })
+  const showTour = () => (go("today"), setTouring(true))
+
+  // A block as the app opens, when that is on: once per opening of this window, never over a running block, the first
+  // run or its tour, and only after a firm's notice was read. A reload (an update, F5) is no opening. (React's strict
+  // mode, in development only, runs this first look twice and so sees a reload.)
+  const [opening] = useState(() => {
+    try {
+      if (!session || session.getItem(OPENED)) return false
+      session.setItem(OPENED, "1")
+      return true
+    } catch {
+      return false
+    }
+  })
+  const settled = useRef(!opening)
+  const known = program.status !== null
+  useEffect(() => {
+    if (settled.current || !known || noticing) return
+    settled.current = true
+    if (state.auto && !state.block && !greeting && !touring && open === null && !reward) {
+      dispatch({ t: "block/start", goal: quickGoal(state.lines, now), len: missed ? 25 : BLOCK_MIN })
+    }
+  }, [known, noticing, state.auto, state.block, state.lines, greeting, touring, open, reward, now, missed, dispatch])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -347,9 +402,9 @@ export function App({
             {screen === "notes" && <Notes book={notebook} reach={program.reach} now={now} notify={notify} />}
             {screen === "tasks" && !noTasks && <Tasks ask={ask} reach={program.reach} lines={state.lines} now={now} dispatch={dispatch} notify={notify} />}
             {screen === "settings" && (
-              <Settings program={program} ask={ask} extension={extension} own={own} now={now} save={saveFile} wallpaper={wallpaper} sound={sound} onSound={setSound} />
+              <Settings program={program} ask={ask} extension={extension} own={own} now={now} save={saveFile} wallpaper={wallpaper} sound={sound} onSound={setSound} auto={state.auto === true} onAuto={(on) => dispatch({ t: "auto", on })} />
             )}
-            {screen === "guide" && <Guide />}
+            {screen === "guide" && <Guide onTour={showTour} />}
             {screen === "music" && (
               <MusicSection
                 tracks={state.music}
@@ -370,7 +425,9 @@ export function App({
         onKeys={(on) => dispatch({ t: "keys", on })}
       />
       {noticing && team && <FirmNotice program={program} team={team} />}
-      {greeting && <Welcome program={program} />}
+      {/* A new install starts its blocks as it opens; the tour shows how, and its last stop starts the first. */}
+      {greeting && <Welcome program={program} onDone={() => (dispatch({ t: "auto", on: true }), showTour())} />}
+      {tour && <Tour stops={STOPS} keys={state.keys} onDone={(go) => (setTouring(false), go && quick())} />}
       <Ritual
         open={open === "start"}
         first={state.lines.find((l) => !l.done)?.text ?? ""}

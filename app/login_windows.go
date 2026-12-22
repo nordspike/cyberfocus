@@ -19,7 +19,7 @@ var (
 const (
 	hkeyCurrentUser = uintptr(0x80000001)
 	runKey          = `Software\Microsoft\Windows\CurrentVersion\Run`
-	runName         = "CYBERFOCUS"
+	runName         = "Deep Focus"
 	notFound        = 2 // ERROR_FILE_NOT_FOUND
 )
 

@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-const page = "<!doctype html><title>Today · CYBERFOCUS</title>"
+const page = "<!doctype html><title>Today · Deep Focus</title>"
 
 func ask(t *testing.T, method, path, host string) *httptest.ResponseRecorder {
 	t.Helper()
@@ -96,7 +96,7 @@ func TestSendsLocalhostToTheOneAddress(t *testing.T) {
 func TestRefusesEveryOtherName(t *testing.T) {
 	for _, host := range []string{"evil.example:47800", "127.0.0.1:1", "127.0.0.1", "[::1]:47800", ""} {
 		w := ask(t, "GET", "/", host)
-		if w.Code != 403 || strings.Contains(w.Body.String(), "CYBERFOCUS</title>") {
+		if w.Code != 403 || strings.Contains(w.Body.String(), "Deep Focus</title>") {
 			t.Errorf("GET / as %q = %d %q", host, w.Code, w.Body.String())
 		}
 	}

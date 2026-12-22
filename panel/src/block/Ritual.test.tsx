@@ -32,9 +32,8 @@ function setup(blocks: BlockRecord[] = [], over: { program?: ReturnType<typeof f
 
 const ritual = () => screen.getByRole("dialog", { name: "Start a block" })
 
-it("shows the cue on Today, and B opens the ritual", async () => {
+it("B on Today opens the ritual", async () => {
   const { user } = setup()
-  expect(screen.getByText("After I sit down and open CYBERFOCUS, I start a block.")).toBeInTheDocument()
   expect(screen.queryByText(/Yesterday was missed/)).not.toBeInTheDocument()
   await user.keyboard("b")
   expect(within(ritual()).getByRole("textbox", { name: "I will" })).toHaveFocus()

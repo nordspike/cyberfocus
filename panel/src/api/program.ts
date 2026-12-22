@@ -122,7 +122,7 @@ export type Program = {
   change: (make: (rule: Rule) => Partial<Rule>) => Promise<{ before: Rule; after: Rule } | string>
 }
 
-export const SILENT = "CYBERFOCUS on this computer does not answer."
+export const SILENT = "CyberFocus on this computer does not answer."
 
 /** One of the program's answers a screen shows: asked at once, every half minute in view, and when asked again. */
 export function useAsked<T>(ask: Ask | null, path: string) {
@@ -207,7 +207,7 @@ export function useProgram(ask: Ask | null): Program {
           return a.data as Status
         }
         const said = (a.data as { error?: unknown } | null)?.error
-        return typeof said === "string" ? said : "CYBERFOCUS could not do that."
+        return typeof said === "string" ? said : "CyberFocus could not do that."
       } catch {
         setReach("down")
         return SILENT

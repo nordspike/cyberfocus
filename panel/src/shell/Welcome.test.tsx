@@ -17,25 +17,20 @@ function setup(over: Partial<Status> = {}) {
   return { program, reloads, user: userEvent.setup(), ...view }
 }
 
-it("greets a computer nobody has set up, and says what it keeps and what it never keeps", async () => {
+it("greets a computer nobody has set up, and says what the record keeps and what it never keeps", async () => {
   setup()
-  const hello = await screen.findByRole("dialog", { name: "CYBERFOCUS on this computer" })
-  expect(hello).toHaveTextContent("the app in front, the site and the window's title, and when the computer sits idle")
-  expect(hello).toHaveTextContent("Never the keys you press, never what is on a page, never a private window.")
-  expect(hello).toHaveTextContent("You see all of it under Week, and can pause it there.")
-  expect(hello).toHaveTextContent("It opens when you sign in to Windows, and it updates itself from signed releases. Settings shows both.")
-})
-
-it("says on a Mac that it starts at login only when that is switched on", async () => {
-  setup({ os: "darwin" })
-  expect(await screen.findByRole("dialog")).toHaveTextContent("It starts at login only when you switch that on in Settings.")
+  const hello = await screen.findByRole("dialog", { name: "CyberFocus" })
+  expect(hello).toHaveTextContent("Your distracting sites and apps close while a block runs.")
+  expect(hello).toHaveTextContent("the app in front, the site, idle time. Never keys, never page content, never private windows.")
+  expect(hello).toHaveTextContent("Week shows it and pauses it.")
 })
 
 it("starts with the record: the name is kept and the record is switched on", async () => {
   const { program, user } = setup()
-  await user.type(await screen.findByLabelText("Your name"), "Alex Tamm")
+  await user.type(await screen.findByLabelText("Your name (optional)"), "Alex Tamm")
   await user.click(screen.getByRole("button", { name: "Start with the record" }))
-  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument())
+  // The tour follows the first run (FirstRun.test.tsx).
+  expect(await screen.findByRole("dialog", { name: "What closes" })).toBeInTheDocument()
   expect(program.sent("/api/who")).toEqual([{ name: "Alex Tamm" }])
   expect(program.sent("/api/record/state")).toEqual([{ on: true }])
   expect(await screen.findByText("Recording")).toBeInTheDocument()
@@ -44,7 +39,7 @@ it("starts with the record: the name is kept and the record is switched on", asy
 it("starts without the record when that is chosen", async () => {
   const { program, user } = setup()
   await user.click(await screen.findByRole("button", { name: "Start without it" }))
-  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument())
+  expect(await screen.findByRole("dialog", { name: "What closes" })).toBeInTheDocument()
   expect(program.sent("/api/who")).toEqual([{ name: "" }])
   expect(program.sent("/api/record/state")).toEqual([])
 })
@@ -65,9 +60,9 @@ it("does not greet a computer that is set up, and lets no single key through whi
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
   known.unmount()
   const { user } = setup()
-  await screen.findByRole("dialog", { name: "CYBERFOCUS on this computer" })
+  await screen.findByRole("dialog", { name: "CyberFocus" })
   await user.keyboard("{Escape}")
-  expect(screen.getByRole("dialog", { name: "CYBERFOCUS on this computer" })).toBeInTheDocument()
+  expect(screen.getByRole("dialog", { name: "CyberFocus" })).toBeInTheDocument()
   expect(screen.queryByRole("dialog", { name: "Start a block" })).not.toBeInTheDocument()
 })
 

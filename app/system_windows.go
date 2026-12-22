@@ -198,6 +198,6 @@ func systemFile(name string) string {
 // alert shows why the program could not start: it has no console here.
 func alert(text string) {
 	t, _ := syscall.UTF16PtrFromString(text)
-	c, _ := syscall.UTF16PtrFromString("CYBERFOCUS")
+	c, _ := syscall.UTF16PtrFromString("CyberFocus")
 	user32.NewProc("MessageBoxW").Call(0, uintptr(unsafe.Pointer(t)), uintptr(unsafe.Pointer(c)), 0x10)
 }

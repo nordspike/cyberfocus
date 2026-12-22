@@ -68,11 +68,11 @@ func TestEdgeIsFoundWhereWindowsKeepsIt(t *testing.T) {
 	}
 }
 
-// The window is Edge's, in a profile that is CYBERFOCUS' own, whatever browser opens this person's links.
+// The window is Edge's, in a profile that is Deep Focus' own, whatever browser opens this person's links.
 // Without Edge it is that browser's, when it can give one. Otherwise there is none, and the panel opens as a tab.
 func TestTheWindowIsEdgesInAProfileOfDeepFocusOwn(t *testing.T) {
 	const url = "http://127.0.0.1:47800/"
-	dir := filepath.Join(t.TempDir(), "CYBERFOCUS")
+	dir := filepath.Join(t.TempDir(), "Deep Focus")
 	const edgeAt, chrome, aside = `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`, `C:\Program Files\Google\Chrome\Application\chrome.exe`, `C:\Users\Alex\AppData\Local\Aside\Application\Aside.exe`
 	// The mark tells the panel that it runs in the program's own window, which is no browser of his and takes no extension.
 	own := []string{"--app=" + url + "?window", "--user-data-dir=" + filepath.Join(dir, "window"), "--no-first-run", "--no-default-browser-check", "--no-proxy-server"}

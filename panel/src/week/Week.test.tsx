@@ -133,7 +133,7 @@ it("names the longest unbroken stretch and the time the program was not running"
   setup()
   await screen.findByRole("list", { name: "Where it went" })
   expect(screen.getByText("Longest unbroken stretch: 1 h 32, Monday 09:00 to 10:32.")).toBeInTheDocument()
-  expect(screen.getByText("CYBERFOCUS was not running: Monday 13:05 to 13:40.")).toBeInTheDocument()
+  expect(screen.getByText("CyberFocus was not running: Monday 13:05 to 13:40.")).toBeInTheDocument()
 })
 
 it("goes a week back and forward again", async () => {
@@ -228,7 +228,7 @@ it("does not call a week unread while it is still on its way", async () => {
 it("has no record on a page the app does not serve", () => {
   window.location.hash = "#week"
   render(<App storage={memoryStorage()} clock={() => start} ask={null} />)
-  expect(screen.getByText("This page is not served by the CYBERFOCUS app, so there is no record here.")).toBeInTheDocument()
+  expect(screen.getByText("This page is not served by the CyberFocus app, so there is no record here.")).toBeInTheDocument()
 })
 
 it("counts a block by the minutes it ran when it was filed before blocks had an end", async () => {
@@ -438,9 +438,9 @@ it("refuses a file that is not a report, and one whose days are not days", async
   const { user } = setup()
   const open = await screen.findByLabelText("Open a report")
   await user.upload(open, asFile("hello"))
-  expect(await screen.findByText("That file is not a CYBERFOCUS report.")).toBeInTheDocument()
+  expect(await screen.findByText("That file is not a CyberFocus report.")).toBeInTheDocument()
   await user.upload(open, asFile({ ...theirs, days: [{ day: "2026-12-09" }] }))
-  expect(await screen.findAllByText("That file is not a CYBERFOCUS report.")).not.toHaveLength(0)
+  expect(await screen.findAllByText("That file is not a CyberFocus report.")).not.toHaveLength(0)
   expect(screen.queryByRole("region", { name: "Report" })).not.toBeInTheDocument()
   expect(screen.getByText("Cursor")).toBeInTheDocument()
 })

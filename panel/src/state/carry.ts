@@ -40,7 +40,7 @@ export function take(store: Storage | null, hash: string): Carried {
 
 /**
  * The program keeps a copy of the state: every page sends its own after each change (App). A page that holds nothing
- * takes the copy up, as CYBERFOCUS' own window does after a tab, or a browser whose data was cleared; a running block
+ * takes the copy up, as CyberFocus' own window does after a tab, or a browser whose data was cleared; a running block
  * is never taken. While the program holds no copy, the page that loads hands its own over: the program opens no
  * window of its own before it holds one. A page that only loads never writes over a copy, which may be the newer
  * one, and text that cannot be read is left alone, the page's and the program's. The answer gets `limit` ms: a page

@@ -63,6 +63,8 @@ export type State = {
   music: Track[]
   keys: boolean
   rest: Rest
+  /** A block starts as the app opens. Set on at a new install's first run; a copy from before has none, so it starts nothing. */
+  auto?: boolean
 }
 
 export type Action =
@@ -84,3 +86,4 @@ export type Action =
   | { t: "tick" }
   | { t: "keys"; on: boolean }
   | { t: "rest"; rest: Rest }
+  | { t: "auto"; on: boolean }

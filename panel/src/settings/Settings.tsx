@@ -48,10 +48,13 @@ type Props = {
   wallpaper: Wallpaper
   sound: Sound
   onSound: (s: Sound) => void
+  /** A block starts as the app opens. */
+  auto: boolean
+  onAuto: (on: boolean) => void
 }
 
 /** The control panel: which copy runs where, whether every part works, what is open now, and the few switches there are. */
-export function Settings({ program, ask, extension, own, now, save, wallpaper, sound, onSound }: Props) {
+export function Settings({ program, ask, extension, own, now, save, wallpaper, sound, onSound, auto, onAuto }: Props) {
   const { status, reach, send } = program
   const system = useAsked<System>(ask, "/api/system")
   const open = useAsked<Open>(ask, "/api/open")
@@ -84,7 +87,7 @@ export function Settings({ program, ask, extension, own, now, save, wallpaper, s
       const a = await ask(path, body)
       if (a.ok) system.take(a.data as System)
       const error = (a.data as { error?: unknown } | null)?.error
-      setSaid(a.ok ? "" : typeof error === "string" ? error : "CYBERFOCUS could not do that.")
+      setSaid(a.ok ? "" : typeof error === "string" ? error : "CyberFocus could not do that.")
     } catch {
       setSaid(SILENT)
     }
@@ -263,6 +266,12 @@ export function Settings({ program, ask, extension, own, now, save, wallpaper, s
               </label>
             )}
           </Row>
+          <Row name="On opening">
+            <label className="flex items-center gap-3">
+              <Checkbox data-motion="toggle" aria-label="Start a block when CyberFocus opens" checked={auto} onCheckedChange={(on) => onAuto(on === true)} />
+              <span>{auto ? "A block starts each time CyberFocus opens, on your first open line." : "Off. A block starts when you start it."}</span>
+            </label>
+          </Row>
           <Row name="Start at login">
             {s.login.can ? (
               <label className="flex items-center gap-3">
@@ -274,9 +283,9 @@ export function Settings({ program, ask, extension, own, now, save, wallpaper, s
                 />
                 <span className="min-w-0 break-words">
                   {!s.login.on
-                    ? "Off. CYBERFOCUS starts when you open it."
+                    ? "Off. CyberFocus starts when you open it."
                     : s.login.here
-                      ? "CYBERFOCUS opens when you sign in."
+                      ? "CyberFocus opens when you sign in."
                       : `It starts another copy: ${s.login.path}. Switch it off and on to point it here.`}
                 </span>
               </label>
@@ -371,7 +380,7 @@ export function Settings({ program, ask, extension, own, now, save, wallpaper, s
           size="lg"
           onClick={() =>
             save(
-              `deep-focus-diagnostics-${dayKey(now)}.json`,
+              `cyberfocus-diagnostics-${dayKey(now)}.json`,
               JSON.stringify({ made: now, system: s, open: o, status, extension, agent: navigator.userAgent }, null, 2)
             )
           }

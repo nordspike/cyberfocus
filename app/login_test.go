@@ -29,7 +29,7 @@ func loginApp(t *testing.T) (*testApp, *fakeLogin) {
 	t.Helper()
 	ta := newTestApp(t, t.TempDir())
 	fl := &fakeLogin{}
-	ta.login, ta.exe = fl, "/Apps/CYBERFOCUS/deepfocus"
+	ta.login, ta.exe = fl, "/Apps/Deep Focus/deepfocus"
 	return ta, fl
 }
 
@@ -134,7 +134,7 @@ func TestWithoutAListThereIsNothingToSwitch(t *testing.T) {
 }
 
 func TestTheRunLineIsQuotedAndReadBack(t *testing.T) {
-	for _, p := range []string{`C:\Users\Alex Tamm\AppData\Local\CYBERFOCUS\app\DeepFocus-0a1b2c3d4e5f.exe`, `C:\x.exe`} {
+	for _, p := range []string{`C:\Users\Alex Tamm\AppData\Local\Deep Focus\app\DeepFocus-0a1b2c3d4e5f.exe`, `C:\x.exe`} {
 		if got := runPath(runLine(p)); got != p {
 			t.Errorf("runPath(runLine(%q)) = %q", p, got)
 		}
@@ -149,7 +149,7 @@ func TestTheRunLineIsQuotedAndReadBack(t *testing.T) {
 
 func TestSettleCopiesTheProgramToItsOwnPlace(t *testing.T) {
 	dir := t.TempDir()
-	self, home := filepath.Join(dir, "Downloads", "DeepFocus.exe"), filepath.Join(dir, "Local", "CYBERFOCUS", "app")
+	self, home := filepath.Join(dir, "Downloads", "DeepFocus.exe"), filepath.Join(dir, "Local", "Deep Focus", "app")
 	os.MkdirAll(filepath.Dir(self), 0o700)
 	os.WriteFile(self, []byte("the program"), 0o700)
 	at, err := settle(self, home, "0a1b2c3d4e5f", ".exe")

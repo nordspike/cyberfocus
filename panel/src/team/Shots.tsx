@@ -4,7 +4,7 @@ import type { Ask, CheckSet } from "@/api/program"
 import { Button } from "@/components/ui/button"
 
 /**
- * Said once on a computer that ran CYBERFOCUS before 22 Dec: its check-in pictures stay on, as they were, while new
+ * Said once on a computer that ran CyberFocus before 22 Dec: its check-in pictures stay on, as they were, while new
  * computers start without them. Either button ends it for good.
  */
 export function Shots({ ask, onDone }: { ask: Ask; onDone: () => void }) {
@@ -19,7 +19,7 @@ export function Shots({ ask, onDone }: { ask: Ask; onDone: () => void }) {
       if (!(await ask("/api/checkin", { told: true })).ok) throw new Error("not kept")
       onDone()
     } catch {
-      setSaid("That did not reach CYBERFOCUS. Try again, or change it in Settings.")
+      setSaid("That did not reach CyberFocus. Try again, or change it in Settings.")
     }
   }
   return (

@@ -13,6 +13,6 @@ Licence: the recipes are under the Transitions.dev License (not MIT; only that r
 It allows their use and change in personal and commercial products, and forbids redistributing the
 collection, or a large part of it, as a transitions library, motion pack or animation kit of its own.
 
-What is used here: their durations, easings and distances, written anew for CYBERFOCUS in its own
+What is used here: their durations, easings and distances, written anew for Deep Focus in its own
 black-and-white style, transform and opacity only, without blur, colours or the recipes' own code.
 Copyright (c) 2026 Jakub Antalik / Transitions.dev. Full terms: https://transitions.dev/terms.html

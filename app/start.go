@@ -15,7 +15,7 @@ import (
 // name beside the program's own place, and a link to it in the person's Start menu. Opened, the launcher does what a
 // download does: it hands over to the copy in place (main.go). So the link never has to change when an update comes.
 
-const launcherName = "CYBERFOCUS.exe"
+const launcherName = "Deep Focus.exe"
 
 func launcher(home string) string { return filepath.Join(filepath.Dir(home), launcherName) }
 
@@ -77,7 +77,7 @@ func (a *App) keepStart(home string) {
 			a.note("The Start-menu entry could not be made: " + st.Error)
 		} else {
 			st.Made, st.Error = true, ""
-			a.note("CYBERFOCUS is in the Start menu.")
+			a.note("CyberFocus is in the Start menu.")
 		}
 	}
 	if st != was {

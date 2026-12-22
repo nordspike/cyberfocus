@@ -285,7 +285,7 @@ export function MusicSection({ tracks, music, keys, carry, dispatch, notify }: P
       <section aria-labelledby="h-music">
         {head}
         <p className="text-muted-foreground">
-          YouTube does not play in a page opened from disk. Start the CYBERFOCUS app and use it there.
+          YouTube does not play in a page opened from disk. Start the CyberFocus app and use it there.
         </p>
         <p className="mt-2">
           <a

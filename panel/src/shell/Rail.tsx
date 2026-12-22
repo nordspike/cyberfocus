@@ -47,9 +47,9 @@ export function Rail({ screen, keys, record, slim, onSlim, onKeys, hide }: Props
     >
       <p className={cn("flex items-center gap-2 px-2 text-lg font-semibold wide:pb-3", slim && "wide:justify-center")}>
         <Mark className="size-5 shrink-0" />
-        <span className={name}>CYBERFOCUS</span>
+        <span className={name}>CyberFocus</span>
       </p>
-      <nav aria-label="Screens" className="flex flex-wrap gap-1 wide:grid">
+      <nav data-tour="rail" aria-label="Screens" className="flex flex-wrap gap-1 wide:grid">
         {SCREENS.map((s, i) => {
           const Icon = ICONS[s]
           return s === hide ? null : (

@@ -342,12 +342,12 @@ func TestTheBrowserThatShowsThePanelIsNeverAskedToEnd(t *testing.T) {
 	}
 	ta.sys.running[3] = Front{Name: "notepad", ID: "notepad.exe", Pid: 504}
 	ta.sys.wins = []Front{
-		{Name: "msedge", ID: "msedge.exe", Pid: 501, Title: "12 min · Write the offer · CYBERFOCUS"},
+		{Name: "msedge", ID: "msedge.exe", Pid: 501, Title: "12 min · Write the offer · CyberFocus"},
 		{Name: "msedge", ID: "msedge.exe", Pid: 502, Title: "News - Personal - Microsoft Edge"},
 		// A program that is no browser gains nothing by the name.
-		{Name: "notepad", ID: "notepad.exe", Pid: 504, Title: "Today · CYBERFOCUS"},
+		{Name: "notepad", ID: "notepad.exe", Pid: 504, Title: "Today · CyberFocus"},
 		// Nor does a browser that shows the panel as one of its tabs: it adds its own name, and it is the one he listed.
-		{Name: "msedge", ID: "msedge.exe", Pid: 505, Title: "Today · CYBERFOCUS - Personal - Microsoft Edge"},
+		{Name: "msedge", ID: "msedge.exe", Pid: 505, Title: "Today · CyberFocus - Personal - Microsoft Edge"},
 	}
 	ta.block(t, 50, "Write the offer")
 	ta.tickAll()

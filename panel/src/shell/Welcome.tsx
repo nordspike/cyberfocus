@@ -12,7 +12,7 @@ import { Mark } from "./Mark"
  * The first run on a computer: who sits at it, and what the program keeps of the work done on it.
  * It is said once and in full, before anything is kept, and it does not go away by itself.
  */
-export function Welcome({ program }: { program: Program }) {
+export function Welcome({ program, onDone }: { program: Program; onDone: () => void }) {
   const { status, send } = program
   const [name, setName] = useState("")
   const [said, setSaid] = useState("")
@@ -25,6 +25,7 @@ export function Welcome({ program }: { program: Program }) {
     const out = typeof on === "string" ? on : await send("/api/who", { name: name.trim() })
     setSaid(typeof out === "string" ? out : "")
     setBusy(false)
+    if (typeof out !== "string") onDone()
   }
   return (
     <Dialog open>
@@ -37,21 +38,15 @@ export function Welcome({ program }: { program: Program }) {
       >
         <DialogTitle className="flex items-center gap-2 text-lg font-semibold">
           <Mark className="size-5" />
-          CYBERFOCUS on this computer
+          CyberFocus
         </DialogTitle>
-        <p>It closes the sites and apps on your list while a block runs, so the hour goes to one step.</p>
+        <p>Your distracting sites and apps close while a block runs.</p>
         <p>
-          It keeps a record of this computer: the app in front, the site and the window's title, and when the computer sits
-          idle. Never the keys you press, never what is on a page, never a private window.
-        </p>
-        <p>You see all of it under Week, and can pause it there. The rail says "Recording" for as long as it runs.</p>
-        <p className="text-muted-foreground">
-          {status.os === "windows"
-            ? "It opens when you sign in to Windows, and it updates itself from signed releases. Settings shows both."
-            : "It starts at login only when you switch that on in Settings."}
+          The record, if you want it: the app in front, the site, idle time. Never keys, never page content, never private windows. It stays on
+          this computer; Week shows it and pauses it.
         </p>
         <div className="grid gap-1">
-          <label htmlFor="who">Your name</label>
+          <label htmlFor="who">Your name (optional)</label>
           <Input
             id="who"
             value={name}

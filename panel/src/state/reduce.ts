@@ -119,6 +119,8 @@ export function reduce(before: State, a: Action, now: number): State {
     }
     case "keys":
       return s.keys === a.on ? s : { ...s, keys: a.on }
+    case "auto":
+      return s.auto === a.on ? s : { ...s, auto: a.on }
     case "rest": {
       if (s.rest === a.rest) return s
       const next = { ...s, rest: a.rest }

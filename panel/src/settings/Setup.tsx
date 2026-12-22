@@ -31,13 +31,13 @@ function Step({ done, title, children }: { done: boolean; title: string; childre
 function gateSays(s: Status): ReactNode {
   switch (s.gate) {
     case "proven":
-      return `Proven: a browser on this computer obeys CYBERFOCUS.${s.gateProven ? ` Checked at ${clockAt(s.gateProven)}.` : ""}`
+      return `Proven: a browser on this computer obeys CyberFocus.${s.gateProven ? ` Checked at ${clockAt(s.gateProven)}.` : ""}`
     case "obeyed":
-      return "A browser read CYBERFOCUS' script, but it is not proven yet."
+      return "A browser read CyberFocus' script, but it is not proven yet."
     case "written":
       return "The setting is written, and no browser has read it yet: close your browser and open it again."
     case "other":
-      return "This computer uses a proxy script of its own, so CYBERFOCUS cannot close sites through it."
+      return "This computer uses a proxy script of its own, so CyberFocus cannot close sites through it."
     case "failed":
       return "The setting could not be written. Save diagnostics below and send the file."
     default:

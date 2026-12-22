@@ -73,7 +73,7 @@ function Room({ status, ask, extension, own, keys, onStart, onBack }: Pick<Props
       const n = (a?.data as { asked?: number } | null)?.asked ?? 0
       setSaid(`Asked ${n} to close. An app that hides in the tray is made to end 10 seconds later.`)
     } catch {
-      setSaid("CYBERFOCUS does not answer, so nothing was closed.")
+      setSaid("CyberFocus does not answer, so nothing was closed.")
     }
   }
   const onKeyDown = (e: KeyboardEvent) => {

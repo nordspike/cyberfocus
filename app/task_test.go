@@ -10,7 +10,7 @@ import (
 const (
 	alexsTask  = "11111111-2222-3333-4444-555555555555"
 	dantesTask = "99999999-2222-3333-4444-555555555555"
-	stepsBody  = "## Goal\nSet it up.\n\n## Step 1\n1. Open CYBERFOCUS.\n2. Press 7.\n- A loose point\n- [ ] One with a box\n\nGood when: it runs."
+	stepsBody  = "## Goal\nSet it up.\n\n## Step 1\n1. Open Deep Focus.\n2. Press 7.\n- A loose point\n- [ ] One with a box\n\nGood when: it runs."
 )
 
 // taskApp is the program with a CRM that holds one task of Alex's and one of Sam's, the key kept and Alex picked.
@@ -18,7 +18,7 @@ func taskApp(t *testing.T) (*testApp, *crmStub) {
 	t.Helper()
 	s := newCRMStub(t)
 	s.one = map[string]*stubTask{
-		alexsTask:  {Title: "Set up CYBERFOCUS", Due: "2026-12-17T09:00:00.000Z", Status: "TODO", Who: "m-karl", Body: stepsBody},
+		alexsTask:  {Title: "Set up Deep Focus", Due: "2026-12-17T09:00:00.000Z", Status: "TODO", Who: "m-karl", Body: stepsBody},
 		dantesTask: {Title: "Alex's contract", Status: "TODO", Who: "m-dan", Body: "1. Draft it."},
 	}
 	ta := crmApp(t, t.TempDir(), s)
@@ -43,7 +43,7 @@ func (ta *testApp) task(t *testing.T, body string) (int, taskOut, string) {
 func TestATaskIsOpenedWithItsText(t *testing.T) {
 	ta, s := taskApp(t)
 	code, out, _ := ta.task(t, `{"id":"`+alexsTask+`"}`)
-	if code != 200 || out.ID != alexsTask || out.Title != "Set up CYBERFOCUS" || out.Body != stepsBody || out.Done || !out.Mine {
+	if code != 200 || out.ID != alexsTask || out.Title != "Set up Deep Focus" || out.Body != stepsBody || out.Done || !out.Mine {
 		t.Fatalf("%d %+v", code, out)
 	}
 	if want := time.Date(2026, 12, 17, 9, 0, 0, 0, time.UTC).UnixMilli(); out.Due != want {
@@ -70,7 +70,7 @@ func TestAStepIsTickedInTheTasksOwnText(t *testing.T) {
 		}
 		lines = strings.Split(out.Body, "\n")
 	}
-	want := "## Goal\nSet it up.\n\n## Step 1\n1. [x] Open CYBERFOCUS.\n2. Press 7.\n- [x] A loose point\n- [x] One with a box\n\nGood when: it runs."
+	want := "## Goal\nSet it up.\n\n## Step 1\n1. [x] Open Deep Focus.\n2. Press 7.\n- [x] A loose point\n- [x] One with a box\n\nGood when: it runs."
 	if s.one[alexsTask].Body != want {
 		t.Errorf("the CRM holds:\n%s", s.one[alexsTask].Body)
 	}
@@ -79,7 +79,7 @@ func TestAStepIsTickedInTheTasksOwnText(t *testing.T) {
 	if code, _, said := ta.task(t, `{"id":"`+alexsTask+`","tick":{"line":4,"was":`+string(was)+`,"on":false}}`); code != 200 {
 		t.Fatalf("off: %d %s", code, said)
 	}
-	if got := strings.Split(s.one[alexsTask].Body, "\n")[4]; got != "1. [ ] Open CYBERFOCUS." {
+	if got := strings.Split(s.one[alexsTask].Body, "\n")[4]; got != "1. [ ] Open Deep Focus." {
 		t.Errorf("unticked line = %q", got)
 	}
 	// Only the text was sent, never the status.
@@ -94,7 +94,7 @@ func TestATickOnTextThatChangedMeanwhileChangesNothing(t *testing.T) {
 	ta, s := taskApp(t)
 	// Somebody rewrote the task in the CRM after the panel read it.
 	s.one[alexsTask].Body = "1. Something else now.\n2. Press 7."
-	code, _, said := ta.task(t, `{"id":"`+alexsTask+`","tick":{"line":4,"was":"1. Open CYBERFOCUS.","on":true}}`)
+	code, _, said := ta.task(t, `{"id":"`+alexsTask+`","tick":{"line":4,"was":"1. Open Deep Focus.","on":true}}`)
 	if code != 409 || !strings.Contains(said, "changed in the CRM") || len(s.changes) != 0 {
 		t.Errorf("%d %q, changes %v", code, said, s.changes)
 	}

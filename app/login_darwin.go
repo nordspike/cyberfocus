@@ -49,7 +49,7 @@ func (m *macLogin) Path() (string, error) {
 	_, rest, ok := strings.Cut(string(b), agentOpen)
 	path, _, closed := strings.Cut(rest, agentClose)
 	if !ok || !closed {
-		return "", errors.New("the login item is not one CYBERFOCUS wrote")
+		return "", errors.New("the login item is not one CyberFocus wrote")
 	}
 	return html.UnescapeString(path), nil
 }

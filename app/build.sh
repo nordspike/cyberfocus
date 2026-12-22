@@ -1,13 +1,17 @@
 #!/bin/sh
-# Builds CYBERFOCUS from the built panel: the Mac app (Apple Silicon) and the Windows program, into ../preview.
+# Builds CyberFocus from the built panel: the Mac app (Apple Silicon) and the Windows program, into ../preview.
 #   sh app/build.sh        (after: npm run build, in panel/)
-# The Mac app goes to preview/CYBERFOCUS.app, the Windows program to preview/DeepFocus.exe. Only the .exe is released.
+# The Mac app goes to preview/CyberFocus.app, the Windows program to preview/DeepFocus.exe. Only the .exe is released.
+# The bundle id, the executable inside and the .exe keep the old name: the login item, the data folder and Alex's
+# update channel know them by it.
 set -eu
 cd "$(dirname "$0")"
 GO="${GO:-$HOME/.local/go1.27.4/go/bin/go}"
 export GOTOOLCHAIN=local GOFLAGS=-mod=mod CGO_ENABLED=0
 OUT=../preview
-APP="$OUT/CYBERFOCUS.app"
+APP="$OUT/CyberFocus.app"
+# The bundle from before the name (22 Dec 2026) goes, so one app lies here.
+rm -rf "$OUT/Deep Focus.app"
 
 cp ../panel/dist/index.html panel.html
 # The Windows program's icon, drawn from the panel's own N. The linker takes the .syso in by its name.
@@ -43,8 +47,8 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>CYBERFOCUS</string>
-  <key>CFBundleDisplayName</key><string>CYBERFOCUS</string>
+  <key>CFBundleName</key><string>CyberFocus</string>
+  <key>CFBundleDisplayName</key><string>CyberFocus</string>
   <key>CFBundleIdentifier</key><string>local.deepfocus</string>
   <key>CFBundleExecutable</key><string>deepfocus</string>
   <key>CFBundleIconFile</key><string>DeepFocus</string>

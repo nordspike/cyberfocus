@@ -69,7 +69,7 @@ it("says for every part that it works", async () => {
   expect(screen.queryByRole("alert")).not.toBeInTheDocument()
 })
 
-it("says in CYBERFOCUS' own window that the extension lives in the browsers", async () => {
+it("says in CyberFocus' own window that the extension lives in the browsers", async () => {
   const { unmount } = setup({}, {}, null, undefined, true)
   expect(await row("Extension")).toHaveTextContent("In the browsers that have it: this window needs none. Heard from Brave 12 s ago.")
   unmount()
@@ -101,7 +101,7 @@ it("switches start at login off and on", async () => {
   const { program, user } = setup()
   const box = await screen.findByRole("checkbox", { name: "Start at login" })
   expect(box).toBeChecked()
-  expect(await row("Start at login")).toHaveTextContent("CYBERFOCUS opens when you sign in.")
+  expect(await row("Start at login")).toHaveTextContent("CyberFocus opens when you sign in.")
   await user.click(box)
   expect(program.sent("/api/login")).toEqual([{ on: false }])
   await waitFor(() => expect(box).not.toBeChecked())
@@ -216,7 +216,7 @@ it("saves the overview as one file with nothing secret in it", async () => {
   await screen.findByText(/programs running/)
   await user.click(await screen.findByRole("button", { name: "Save diagnostics" }))
   expect(saved).toHaveLength(1)
-  expect(saved[0][0]).toBe("deep-focus-diagnostics-2026-12-08.json")
+  expect(saved[0][0]).toBe("cyberfocus-diagnostics-2026-12-08.json")
   const file = JSON.parse(saved[0][1])
   expect(file.system.build).toBe("0a1b2c3d4e5f")
   expect(file.system.update.token).toBe(true)
@@ -245,7 +245,7 @@ it("says so when the program does not answer", async () => {
   program.down = true
   window.location.hash = "#settings"
   render(<App storage={memoryStorage()} clock={() => start} ask={program.ask} />)
-  expect(await screen.findByRole("alert")).toHaveTextContent("CYBERFOCUS does not answer.")
+  expect(await screen.findByRole("alert")).toHaveTextContent("CyberFocus does not answer.")
 })
 
 /** A screen of that many points across and down, each point that many pixels. */
