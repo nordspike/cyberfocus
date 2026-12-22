@@ -1,0 +1,6 @@
+node_modules
+dist
+app/panel.html
+app/rsrc_windows_amd64.syso
+*.exe
+.DS_Store

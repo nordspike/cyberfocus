@@ -97,5 +97,6 @@ team reports.
 
 ---
 
-*CyberFocus was previously called Deep Focus. The app's local data folder keeps the
-old name so existing data is not lost.*
+*CyberFocus was previously called Deep Focus. v0.1.0 keeps the old display name
+inside the app window and the old local data folder so existing data is not lost;
+the public name, downloads and site are CyberFocus.*
