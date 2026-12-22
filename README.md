@@ -7,7 +7,7 @@ your list, keeps a full-screen break, records where the hours went, and writes a
 Sunday report. Notes, music and tasks live in the same panel. No account. No cloud.
 No telemetry.
 
-Open source under AGPL-3.0. Free download. Optional **€6 lifetime key**.
+Source open under AGPL-3.0. Prebuilt install **€6 once**, yours for life.
 
 Product page: **https://nordspike.com/cyberfocus**
 
@@ -15,9 +15,9 @@ Product page: **https://nordspike.com/cyberfocus**
 
 ## Install (2 steps)
 
-**1. Download for your machine**
-Open https://nordspike.com/cyberfocus and press the one install button. It detects
-macOS or Windows and picks the right build.
+**1. Get the install (€6 once)**
+Open https://nordspike.com/cyberfocus and pay €6. Stripe sends you to the download
+page. Press the one install button; it detects macOS or Windows and picks the right build.
 
 **2. Open it**
 - **macOS**: unzip, drag `CyberFocus.app` to Applications, open it. The browser
@@ -83,10 +83,8 @@ Release artifacts (CI or local): `sh scripts/build_release.sh v1.0.0` builds
 
 ## Licence and price
 
-- **Source: AGPL-3.0.** Use it, audit it, modify it, self-host it.
-- **Free app:** every screen works without paying.
-- **Lifetime key €6:** one payment, no subscription. Funds the build, locks the
-  founder price, and unlocks Pro extras when they ship.
+- **Source: AGPL-3.0.** Read it, audit it, modify it, build it yourself.
+- **Prebuilt install: €6 once.** One payment, no subscription, every update included.
 - **Commercial licence** (for teams that cannot use AGPL): `hello@nordspike.com`.
 
 ## Status
