@@ -84,7 +84,7 @@ export function Settings({ program, ask, extension, own, now, save, wallpaper, s
       const a = await ask(path, body)
       if (a.ok) system.take(a.data as System)
       const error = (a.data as { error?: unknown } | null)?.error
-      setSaid(a.ok ? "" : typeof error === "string" ? error : "Deep Focus could not do that.")
+      setSaid(a.ok ? "" : typeof error === "string" ? error : "CYBERFOCUS could not do that.")
     } catch {
       setSaid(SILENT)
     }
@@ -244,7 +244,7 @@ export function Settings({ program, ask, extension, own, now, save, wallpaper, s
           </Row>
           <Row name="Block's end">
             <label className="flex items-center gap-3">
-              <Checkbox aria-label="Chime at a block's end" checked={sound.on} onCheckedChange={(on) => onSound({ ...sound, on: on === true })} />
+              <Checkbox data-motion="toggle" aria-label="Chime at a block's end" checked={sound.on} onCheckedChange={(on) => onSound({ ...sound, on: on === true })} />
               <span>A chime and a glow when a block is done{sound.on ? "." : ": the glow alone now."}</span>
             </label>
             {sound.on && (
@@ -267,15 +267,16 @@ export function Settings({ program, ask, extension, own, now, save, wallpaper, s
             {s.login.can ? (
               <label className="flex items-center gap-3">
                 <Checkbox
+                  data-motion="toggle"
                   aria-label="Start at login"
                   checked={s.login.on}
                   onCheckedChange={(on) => void change("/api/login", { on: on === true })}
                 />
                 <span className="min-w-0 break-words">
                   {!s.login.on
-                    ? "Off. Deep Focus starts when you open it."
+                    ? "Off. CYBERFOCUS starts when you open it."
                     : s.login.here
-                      ? "Deep Focus opens when you sign in."
+                      ? "CYBERFOCUS opens when you sign in."
                       : `It starts another copy: ${s.login.path}. Switch it off and on to point it here.`}
                 </span>
               </label>

@@ -69,7 +69,7 @@ func startMenu() error {
 	if info, err := os.Stat(menu); err != nil || !info.IsDir() {
 		return errors.New("this account has no Start-menu folder at " + menu)
 	}
-	at := filepath.Join(menu, "Deep Focus.lnk")
+	at := filepath.Join(menu, "CYBERFOCUS.lnk")
 	if _, err := os.Lstat(at); err == nil {
 		return nil
 	}

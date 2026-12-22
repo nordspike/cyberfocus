@@ -174,7 +174,7 @@ it("sets the daily hours and clears them", async () => {
 
 it("says this browser has the extension", async () => {
   setup()
-  expect(await screen.findByText("This browser has the Deep Focus extension. Tabs on closed sites are sent back.")).toBeInTheDocument()
+  expect(await screen.findByText("This browser has the CYBERFOCUS extension. Tabs on closed sites are sent back.")).toBeInTheDocument()
   expect(screen.queryByText(/Load unpacked/)).not.toBeInTheDocument()
 })
 
@@ -182,7 +182,7 @@ it("gives the steps and the folder when this browser has no extension", async ()
   setup({}, null)
   const steps = await screen.findByRole("list", { name: "Set up a browser" })
   expect(screen.getByRole("heading", { level: 2, name: "This browser" })).toBeInTheDocument()
-  expect(screen.getByText(/This browser has no Deep Focus extension, so sites stay open in it\./)).toBeInTheDocument()
+  expect(screen.getByText(/This browser has no CYBERFOCUS extension, so sites stay open in it\./)).toBeInTheDocument()
   // The extension reloads this page itself once it is in: no step for that.
   expect(within(steps).getAllByRole("listitem")).toHaveLength(3)
   expect(screen.getByText(/Three steps, once in each browser/)).toBeInTheDocument()
@@ -191,11 +191,11 @@ it("gives the steps and the folder when this browser has no extension", async ()
   expect(within(steps).getByText(/Load unpacked/)).toBeInTheDocument()
 })
 
-it("gives the same steps in Deep Focus' own window, which is no browser and takes no extension", async () => {
+it("gives the same steps in CYBERFOCUS' own window, which is no browser and takes no extension", async () => {
   setup({ heard: { Chrome: start - 10_000 } }, null, true)
   const steps = await screen.findByRole("list", { name: "Set up a browser" })
   expect(screen.getByRole("heading", { level: 2, name: "Browsers" })).toBeInTheDocument()
-  expect(screen.getByText(/Sites are closed by the Deep Focus extension, in each browser that has it\. Three steps, once in each browser/)).toBeInTheDocument()
+  expect(screen.getByText(/Sites are closed by the CYBERFOCUS extension, in each browser that has it\. Three steps, once in each browser/)).toBeInTheDocument()
   expect(screen.queryByText(/This browser has no/)).not.toBeInTheDocument()
   expect(within(steps).getAllByRole("listitem")).toHaveLength(3)
   expect(within(steps).getByText(/The browser is then named below\./)).toBeInTheDocument()
@@ -217,7 +217,7 @@ it("says the saved list was set aside when it could not be read", async () => {
 it("has no list on a page the app does not serve", () => {
   window.location.hash = "#blocking"
   render(<App storage={memoryStorage()} clock={() => start} ask={null} />)
-  expect(screen.getByText("This page is not served by the Deep Focus app, so there is no list here.")).toBeInTheDocument()
+  expect(screen.getByText("This page is not served by the CYBERFOCUS app, so there is no list here.")).toBeInTheDocument()
   expect(screen.queryByRole("list", { name: "Sites" })).not.toBeInTheDocument()
 })
 
@@ -225,7 +225,7 @@ it("tells a Mac how to paste the folder's path, and Windows its own way", async 
   const mac = setup({}, null)
   expect(await screen.findByText(/In the file window, Cmd Shift G takes a pasted path\./)).toBeInTheDocument()
   mac.unmount()
-  setup({ os: "windows", extDir: "C:\\Users\\me\\AppData\\Local\\Deep Focus\\extension" }, null)
+  setup({ os: "windows", extDir: "C:\\Users\\me\\AppData\\Local\\CYBERFOCUS\\extension" }, null)
   expect(await screen.findByText(/The file window's address field takes a pasted path\./)).toBeInTheDocument()
   expect(screen.queryByText(/Cmd Shift G/)).not.toBeInTheDocument()
 })
@@ -243,13 +243,13 @@ it("puts the list away when the program stops answering, and says so", async () 
   await screen.findByRole("list", { name: "Sites" })
   program.down = true
   document.dispatchEvent(new Event("visibilitychange"))
-  expect(await screen.findByText("Deep Focus does not answer. Open the Deep Focus app again, then reload this page.")).toBeInTheDocument()
+  expect(await screen.findByText("CYBERFOCUS does not answer. Open the CYBERFOCUS app again, then reload this page.")).toBeInTheDocument()
   expect(screen.queryByRole("list", { name: "Sites" })).not.toBeInTheDocument()
 })
 
 it("says so when the listed sites are closed in every browser, with no extension", async () => {
   setup({ gate: "proven" }, null, true)
-  expect(await screen.findByText("Every browser on this computer: the listed sites are closed by Deep Focus itself, with no extension.")).toBeInTheDocument()
+  expect(await screen.findByText("Every browser on this computer: the listed sites are closed by CYBERFOCUS itself, with no extension.")).toBeInTheDocument()
   // Proven, the extension is no longer offered: it is the fallback for a gate that is not.
   expect(screen.queryByRole("list", { name: "Set up a browser" })).not.toBeInTheDocument()
 })

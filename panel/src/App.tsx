@@ -1,4 +1,4 @@
-import { MotionConfig } from "motion/react"
+import { AnimatePresence, motion, MotionConfig } from "motion/react"
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 
 import { realAsk, SILENT, useProgram } from "@/api/program"
@@ -15,6 +15,7 @@ import { saveFile as realSave } from "@/lib/file"
 import { wallpaper as realWallpaper } from "@/lib/wallpaper"
 import type { Wallpaper } from "@/lib/wallpaper"
 import type { SaveFile } from "@/lib/file"
+import { soft } from "@/lib/motion"
 import { MIN, plural, pluralOrNo } from "@/lib/time"
 import { Dock } from "@/music/Dock"
 import { MusicSection } from "@/music/Music"
@@ -56,9 +57,9 @@ export type AppProps = {
   carried?: Carried
   /** The program on this computer, or null when it does not serve this page. Tests pass their own. */
   ask?: Ask | null
-  /** The version of the Deep Focus extension in this browser, or null without it. Tests pass their own. */
+  /** The version of the CYBERFOCUS extension in this browser, or null without it. Tests pass their own. */
   extension?: string | null
-  /** Deep Focus' own window: no browser, so it takes no extension. Tests pass their own. */
+  /** CYBERFOCUS' own window: no browser, so it takes no extension. Tests pass their own. */
   own?: boolean
   /** Hands a file to the browser to keep. Tests pass their own. */
   saveFile?: SaveFile
@@ -76,7 +77,7 @@ const CARRIED: Record<Exclude<Carried, null>, string> = {
   taken: "The lines and blocks from the old copy are here.",
   kept: "The app already holds lines or blocks, so nothing was taken from the old copy.",
   unread: "The old copy's lines could not be read, so nothing was taken.",
-  moved: "The lines and blocks Deep Focus kept on this computer are here.",
+  moved: "The lines and blocks CYBERFOCUS kept on this computer are here.",
 }
 
 const pageOrigin = () => (window.location.protocol === "file:" ? null : window.location.origin)
@@ -115,10 +116,11 @@ export function App({
   const [reward, setReward] = useState(false)
   const notebook = useNotebook(ask)
   // Where he is, and how many moves were made: a move takes the focus to the new screen's title, arriving does not.
-  const [at, setAt] = useState<{ screen: Screen; moves: number }>(() => ({ screen: screenOf(window.location.hash), moves: 0 }))
+  // `left` when the screen came from one further down the rail: it slides in from that side.
+  const [at, setAt] = useState<{ screen: Screen; moves: number; left?: boolean }>(() => ({ screen: screenOf(window.location.hash), moves: 0 }))
   const { screen } = at
   const go = useCallback((to: Screen) => {
-    setAt((was) => (was.screen === to ? was : { screen: to, moves: was.moves + 1 }))
+    setAt((was) => (was.screen === to ? was : { screen: to, moves: was.moves + 1, left: SCREENS.indexOf(to) < SCREENS.indexOf(was.screen) }))
     // Kept in the address, so a reload or a bookmark comes back to the same place.
     if (screenOf(window.location.hash) !== to) window.location.hash = `#${to}`
   }, [])
@@ -239,7 +241,7 @@ export function App({
 
   useEffect(() => {
     // Every title ends the same way: the program tells its own window by it (record.go).
-    document.title = `${state.block ? blockTitle(state.block, now) : NAMES[screen]} · Deep Focus`
+    document.title = `${state.block ? blockTitle(state.block, now) : NAMES[screen]} · CYBERFOCUS`
   }, [state.block, now, screen])
 
   // The program closes the sites, so it is told the block's end and its step, and told again when either changes.
@@ -306,53 +308,59 @@ export function App({
         {/* In a narrow window the player sits at the foot: room, so it never lies over the last row. */}
         <main className={`w-full max-w-[66rem] px-4 pt-4 wide:px-8 wide:pt-6 ${music.src ? "pb-60 wide:pb-24" : "pb-24"}`}>
           {ask && program.status?.shotsKept && <Shots ask={ask} onDone={program.refresh} />}
-          {ask && program.status?.checkin && (
-            <CheckinAsk key={program.status.checkin.due} ask={ask} asked={program.status.checkin} os={program.status.os} onDone={program.refresh} onStale={program.refresh} />
-          )}
-          {screen === "today" && (
-            <Today
-              state={state}
-              now={now}
-              note={note}
-              music={music}
-              program={program}
-              extension={extension}
-              own={own}
-              dispatch={dispatch}
-              onStart={() => setOpen("start")}
-              notify={notify}
-              missed={missed}
-            />
-          )}
-          {screen === "week" && (
-            <Week
-              program={program}
-              ask={ask}
-              blocks={state.blocks}
-              lines={state.lines}
-              now={now}
-              save={saveFile}
-              report={report}
-              onReport={setReport}
-            />
-          )}
-          {screen === "blocking" && <Blocking program={program} extension={extension} own={own} now={now} />}
-          {screen === "notes" && <Notes book={notebook} reach={program.reach} now={now} notify={notify} />}
-          {screen === "tasks" && !noTasks && <Tasks ask={ask} reach={program.reach} lines={state.lines} now={now} dispatch={dispatch} notify={notify} />}
-          {screen === "settings" && (
-            <Settings program={program} ask={ask} extension={extension} own={own} now={now} save={saveFile} wallpaper={wallpaper} sound={sound} onSound={setSound} />
-          )}
-          {screen === "guide" && <Guide />}
-          {screen === "music" && (
-            <MusicSection
-              tracks={state.music}
-              music={music}
-              keys={state.keys}
-              carry={music.can ? "" : carryLink(state)}
-              dispatch={dispatch}
-              notify={notify}
-            />
-          )}
+          <AnimatePresence initial={false}>
+            {ask && program.status?.checkin && (
+              <motion.div key={program.status.checkin.due} {...soft("modal")}>
+                <CheckinAsk ask={ask} asked={program.status.checkin} os={program.status.os} onDone={program.refresh} onStale={program.refresh} />
+              </motion.div>
+            )}
+          </AnimatePresence>
+          <div key={screen} data-motion="page" data-from={at.left ? "left" : "right"}>
+            {screen === "today" && (
+              <Today
+                state={state}
+                now={now}
+                note={note}
+                music={music}
+                program={program}
+                extension={extension}
+                own={own}
+                dispatch={dispatch}
+                onStart={() => setOpen("start")}
+                notify={notify}
+                missed={missed}
+              />
+            )}
+            {screen === "week" && (
+              <Week
+                program={program}
+                ask={ask}
+                blocks={state.blocks}
+                lines={state.lines}
+                now={now}
+                save={saveFile}
+                report={report}
+                onReport={setReport}
+              />
+            )}
+            {screen === "blocking" && <Blocking program={program} extension={extension} own={own} now={now} />}
+            {screen === "notes" && <Notes book={notebook} reach={program.reach} now={now} notify={notify} />}
+            {screen === "tasks" && !noTasks && <Tasks ask={ask} reach={program.reach} lines={state.lines} now={now} dispatch={dispatch} notify={notify} />}
+            {screen === "settings" && (
+              <Settings program={program} ask={ask} extension={extension} own={own} now={now} save={saveFile} wallpaper={wallpaper} sound={sound} onSound={setSound} />
+            )}
+            {screen === "guide" && <Guide />}
+            {screen === "music" && (
+              <MusicSection
+                tracks={state.music}
+                music={music}
+                keys={state.keys}
+                carry={music.can ? "" : carryLink(state)}
+                dispatch={dispatch}
+                notify={notify}
+              />
+            )}
+          </div>
         </main>
       </div>
       <KeysDialog

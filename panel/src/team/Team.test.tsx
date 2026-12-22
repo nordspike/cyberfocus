@@ -19,8 +19,8 @@ const FIRM: Team = {
   name: "Näide OÜ",
   contact: "info@naide.ee",
   notice: 2,
-  en: "Näide OÜ uses Deep Focus on this computer.\n\nQuestions: info@naide.ee.",
-  et: "Näide OÜ kasutab selles arvutis rakendust Deep Focus.\n\nTeie õigused: küsimused info@naide.ee.",
+  en: "Näide OÜ uses CYBERFOCUS on this computer.\n\nQuestions: info@naide.ee.",
+  et: "Näide OÜ kasutab selles arvutis rakendust CYBERFOCUS.\n\nTeie õigused: küsimused info@naide.ee.",
   acked: false,
   tasks: false,
 }
@@ -38,9 +38,9 @@ it("shows the firm's notice, in formal Estonian first, before the first run and 
   const { program, user } = setup({ fresh: true, team: FIRM })
   const notice = await screen.findByRole("dialog", { name: "A notice from Näide OÜ" })
   expect(notice).toHaveTextContent("Teie õigused")
-  expect(screen.queryByRole("dialog", { name: "Deep Focus on this computer" })).not.toBeInTheDocument()
+  expect(screen.queryByRole("dialog", { name: "CYBERFOCUS on this computer" })).not.toBeInTheDocument()
   await user.click(within(notice).getByRole("button", { name: "English" }))
-  expect(notice).toHaveTextContent("Näide OÜ uses Deep Focus on this computer.")
+  expect(notice).toHaveTextContent("Näide OÜ uses CYBERFOCUS on this computer.")
   expect(notice).toHaveTextContent("Questions: info@naide.ee.")
   // No key reaches the page behind it.
   await user.keyboard("{Escape}b")
@@ -49,7 +49,7 @@ it("shows the firm's notice, in formal Estonian first, before the first run and 
   await user.click(within(notice).getByRole("button", { name: "I have read this" }))
   expect(program.sent("/api/team/ack")).toEqual([{ notice: 2 }])
   // Then the first run, as on any computer: the record starts only there.
-  expect(await screen.findByRole("dialog", { name: "Deep Focus on this computer" })).toBeInTheDocument()
+  expect(await screen.findByRole("dialog", { name: "CYBERFOCUS on this computer" })).toBeInTheDocument()
   expect(screen.queryByRole("dialog", { name: "A notice from Näide OÜ" })).not.toBeInTheDocument()
 })
 

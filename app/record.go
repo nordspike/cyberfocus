@@ -508,16 +508,16 @@ func (r *Recorder) PrivateList() []string {
 }
 
 // ownMark ends the title of every page of the panel (App.tsx).
-const ownMark = "· Deep Focus"
+const ownMark = "· CYBERFOCUS"
 
-// own names Deep Focus' own window as what it is. A browser draws it, in a window of its own whose profile no extension
+// own names CYBERFOCUS' own window as what it is. A browser draws it, in a window of its own whose profile no extension
 // lives in, or as a tab: left as that browser's, its minutes would read as time in a browser on a site nobody knows.
 // It is told by the page's title, at the end or before the name a browser adds. The title itself is not kept.
 func own(f Front) Front {
 	if !isOwn(f) {
 		return f
 	}
-	return Front{Name: "Deep Focus", ID: "deep focus", Pid: f.Pid}
+	return Front{Name: "CYBERFOCUS", ID: "deep focus", Pid: f.Pid}
 }
 
 func isOwn(f Front) bool {

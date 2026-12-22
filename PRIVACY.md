@@ -1,6 +1,6 @@
 # Privacy
 
-Deep Focus is local-first by design.
+CYBERFOCUS is local-first by design.
 
 ## What stays on your computer
 
@@ -10,7 +10,7 @@ Deep Focus is local-first by design.
 - your tasks cache (tasks are read from your task system; they are not written to disk)
 - settings, theme, wallpaper
 
-Data folder: `~/Library/Application Support/Deep Focus` (macOS) · `%LocalAppData%\Deep Focus` (Windows).
+Data folder: `~/Library/Application Support/Deep Focus` (macOS) · `%LocalAppData%\CYBERFOCUS` (Windows).
 
 ## What leaves your computer
 

@@ -19,7 +19,7 @@ function setup(over: Partial<Status> = {}) {
 
 it("greets a computer nobody has set up, and says what it keeps and what it never keeps", async () => {
   setup()
-  const hello = await screen.findByRole("dialog", { name: "Deep Focus on this computer" })
+  const hello = await screen.findByRole("dialog", { name: "CYBERFOCUS on this computer" })
   expect(hello).toHaveTextContent("the app in front, the site and the window's title, and when the computer sits idle")
   expect(hello).toHaveTextContent("Never the keys you press, never what is on a page, never a private window.")
   expect(hello).toHaveTextContent("You see all of it under Week, and can pause it there.")
@@ -65,9 +65,9 @@ it("does not greet a computer that is set up, and lets no single key through whi
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
   known.unmount()
   const { user } = setup()
-  await screen.findByRole("dialog", { name: "Deep Focus on this computer" })
+  await screen.findByRole("dialog", { name: "CYBERFOCUS on this computer" })
   await user.keyboard("{Escape}")
-  expect(screen.getByRole("dialog", { name: "Deep Focus on this computer" })).toBeInTheDocument()
+  expect(screen.getByRole("dialog", { name: "CYBERFOCUS on this computer" })).toBeInTheDocument()
   expect(screen.queryByRole("dialog", { name: "Start a block" })).not.toBeInTheDocument()
 })
 

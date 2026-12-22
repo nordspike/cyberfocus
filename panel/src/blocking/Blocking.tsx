@@ -1,10 +1,12 @@
 import { Plus, X } from "lucide-react"
+import { AnimatePresence, motion } from "motion/react"
 import { useRef, useState } from "react"
 import type { FormEvent } from "react"
 
 import type { Program, Rule, Status } from "@/api/program"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { soft } from "@/lib/motion"
 import { clockAt } from "@/lib/time"
 import { Absent, Page } from "@/shell/Page"
 
@@ -56,21 +58,24 @@ function Names({ kind, title, items, none, label, placeholder, button, held, cha
       {items.length === 0 ? (
         <p className="text-muted-foreground">{none}</p>
       ) : (
+        // A site or an app put on the list pops in, and one taken off shrinks away (transitions.dev, chip add and remove).
         <ul aria-labelledby={`h-${kind}`} className="mt-2 flex flex-wrap gap-2">
-          {items.map((name) => (
-            <li key={name} className="flex items-center gap-1 rounded-lg border py-1 pr-1 pl-3">
-              <span className="[overflow-wrap:anywhere]">{name}</span>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label={`Remove ${name}`}
-                disabled={held}
-                onClick={async () => setWrong(await change((rule) => ({ [kind]: rule[kind].filter((x) => x !== name) })))}
-              >
-                <X />
-              </Button>
-            </li>
-          ))}
+          <AnimatePresence initial={false}>
+            {items.map((name) => (
+              <motion.li key={name} {...soft("chip")} className="flex items-center gap-1 rounded-lg border py-1 pr-1 pl-3">
+                <span className="[overflow-wrap:anywhere]">{name}</span>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`Remove ${name}`}
+                  disabled={held}
+                  onClick={async () => setWrong(await change((rule) => ({ [kind]: rule[kind].filter((x) => x !== name) })))}
+                >
+                  <X />
+                </Button>
+              </motion.li>
+            ))}
+          </AnimatePresence>
         </ul>
       )}
       <form noValidate onSubmit={add} className="mt-3 flex flex-wrap gap-2">
@@ -171,10 +176,10 @@ function Browser({ status, extension, own, now }: { status: Status; extension: s
       <h2 id="h-browser" className={H2}>
         {own ? "Browsers" : "This browser"}
       </h2>
-      {status.gate === "proven" && <p>Every browser on this computer: the listed sites are closed by Deep Focus itself, with no extension.</p>}
+      {status.gate === "proven" && <p>Every browser on this computer: the listed sites are closed by CYBERFOCUS itself, with no extension.</p>}
       {(status.gate === "written" || status.gate === "obeyed") && (
         <p>
-          Deep Focus' own setting is written, but it is not proven in a browser yet.{" "}
+          CYBERFOCUS' own setting is written, but it is not proven in a browser yet.{" "}
           <a href="#settings" className="inline-block min-h-[24px] underline underline-offset-4">
             Settings has the check
           </a>
@@ -183,11 +188,11 @@ function Browser({ status, extension, own, now }: { status: Status; extension: s
       )}
       {status.gate === "other" && <p>This computer already uses a proxy script of its own, so only a browser with the extension closes sites.</p>}
       {extension ? (
-        <p>This browser has the Deep Focus extension. Tabs on closed sites are sent back.</p>
+        <p>This browser has the CYBERFOCUS extension. Tabs on closed sites are sent back.</p>
       ) : status.gate === "proven" ? null : (
         <>
           <p>
-            {own ? "Sites are closed by the Deep Focus extension, in each browser that has it." : "This browser has no Deep Focus extension, so sites stay open in it."}{" "}
+            {own ? "Sites are closed by the CYBERFOCUS extension, in each browser that has it." : "This browser has no CYBERFOCUS extension, so sites stay open in it."}{" "}
             Three steps, once in each browser:
           </p>
           <ol aria-label="Set up a browser" className="mt-2 grid list-decimal gap-1 pl-6">
@@ -211,7 +216,7 @@ function Browser({ status, extension, own, now }: { status: Status; extension: s
       ))}
       <p className={`mt-2 ${QUIET}`}>
         {status.gate === "proven"
-          ? "What this cannot do: while Deep Focus is not running everything is open, and a VPN or a browser with a proxy of its own goes round it."
+          ? "What this cannot do: while CYBERFOCUS is not running everything is open, and a VPN or a browser with a proxy of its own goes round it."
           : "What this cannot do: a browser without the extension stays open, and so does a private window unless the extension is allowed in it. Switching the extension off opens everything. A browser that cannot take it (Safari, Firefox) can go on the list of apps, and is then closed with the sites."}
       </p>
     </section>

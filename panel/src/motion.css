@@ -1,0 +1,63 @@
+/*
+  Motion, after the free recipes of transitions.dev (see THIRD-PARTY.md): their timings and easing, written anew here.
+  Short and soft, transform and opacity only. Every rule that moves hangs on [data-motion], so the last block stills it all.
+  Inside a running block only the timer moves (motion.test.tsx).
+*/
+:root { --m-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Page side-by-side: a screen comes in from the side it lies on, 1 to 8 from left to right. */
+[data-motion="page"] { animation: m-page 250ms var(--m-ease); }
+[data-motion="page"][data-from="left"] { --m-x: -8px; }
+@keyframes m-page { from { opacity: 0; transform: translateX(var(--m-x, 8px)); } }
+
+/* Button press, then panel reveal: Start dips under the press and the block rises into view. */
+[data-motion="press"]:active { scale: 0.97; }
+[data-motion="reveal"] { animation: m-rise 400ms var(--m-ease); }
+@keyframes m-rise { from { opacity: 0; transform: translateY(24px); } }
+
+/* Spinning counter and progress bar: a figure rolls in only when it changes, the bar eases on. */
+[data-motion="roll"] > span { display: inline-block; animation: m-roll 250ms var(--m-ease); }
+@keyframes m-roll { from { opacity: 0; transform: translateY(-0.5em); } }
+[data-motion="bar"] > span { transform-origin: left; transition: transform 400ms var(--m-ease); }
+
+/* Success check, then texts reveal: the check lands, the lines come up after it. Checkbox check: the tick pops in. */
+[data-motion="check"], [data-motion="tick"] > [data-slot="checkbox-indicator"] { animation: m-pop 300ms var(--m-ease); }
+@keyframes m-pop { from { opacity: 0; transform: scale(0.5); } }
+[data-motion="text"] { animation: m-text 500ms var(--m-ease) both; }
+@keyframes m-text { from { opacity: 0; transform: translateY(12px); } }
+
+/* Input clear with dissolve: the words of a cleared search lift and fade. */
+[data-motion="dissolve"] { animation: m-out 400ms ease-in-out forwards; }
+@keyframes m-out { to { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+
+/* Icon swap and shimmer text: Play turns to Pause, and a new track's title catches the light twice. */
+[data-motion="swap"] { display: inline-flex; animation: m-pop 250ms ease-in-out; }
+[data-motion="shimmer"] { position: relative; overflow: hidden; }
+[data-motion="shimmer"]::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color-dodge; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent); transform: translateX(-100%); animation: m-sweep 1.6s linear 2 forwards; }
+@keyframes m-sweep { to { transform: translateX(100%); } }
+
+/* Card resize: Week's bars grow from the left. */
+[data-motion="grow"] { transform-origin: left; animation: m-grow 300ms var(--m-ease) both; }
+@keyframes m-grow { from { transform: scaleX(0); } }
+
+/* Accordion: a part folds away under its title, and its content comes back softly. */
+[data-motion="accordion"] > summary { list-style: none; }
+[data-motion="accordion"] > summary::-webkit-details-marker { display: none; }
+[data-motion="accordion"] > summary svg { transition: transform 200ms var(--m-ease); }
+[data-motion="accordion"]:not([open]) > summary svg { transform: rotate(-90deg); }
+[data-motion="accordion"][open] > :not(summary) { animation: m-text 250ms var(--m-ease); }
+
+/* Toggle and focus ring: the thumb slides across, and the ring closes in around it. */
+[data-motion="toggle"] { width: 2.75rem; height: 1.5rem; border-radius: 999px; justify-content: flex-start; padding: 0 2px; }
+[data-motion="toggle"] > [data-slot="checkbox-indicator"] { display: none; }
+[data-motion="toggle"]::before { content: ""; width: 1.1rem; height: 1.1rem; border-radius: 999px; background: var(--fg); transition: transform 200ms var(--m-ease); }
+[data-motion="toggle"][data-state="checked"]::before { background: var(--bg); transform: translateX(1.25rem); }
+[data-motion="toggle"]::after { content: ""; position: absolute; inset: -4px; border-radius: inherit; border: 2px solid var(--fg); pointer-events: none; opacity: 0; transform: scale(1.15); transition: opacity 150ms, transform 150ms var(--m-ease); }
+[data-motion="toggle"]:focus-visible::after { opacity: 1; transform: none; }
+/* The ring above takes the place of the outline. In the base layer, where the outline is set. */
+@layer base { [data-motion="toggle"]:focus-visible { outline-color: transparent !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion], [data-motion] *, [data-motion]::before, [data-motion]::after { animation: none !important; transition: none !important; }
+  [data-motion="press"]:active { scale: none; }
+}

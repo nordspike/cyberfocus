@@ -443,10 +443,10 @@ func TestAWindowOfAProgramThatCouldNotBeNamedGetsNoTitle(t *testing.T) {
 	}
 }
 
-// The overview names Deep Focus' own window as the record does, and only while the record runs: off, no title is read.
+// The overview names CYBERFOCUS' own window as the record does, and only while the record runs: off, no title is read.
 func TestTheOverviewNamesTheProgramsOwnWindow(t *testing.T) {
 	ta := newTestApp(t, t.TempDir())
-	ta.sys.wins = []Front{{Name: "msedge", ID: "msedge.exe", Title: "Notes · Deep Focus", Pid: 3}}
+	ta.sys.wins = []Front{{Name: "msedge", ID: "msedge.exe", Title: "Notes · CYBERFOCUS", Pid: 3}}
 	ta.sys.front = ta.sys.wins[0]
 	seen := func() [2]openWin {
 		var out openOut
@@ -461,7 +461,7 @@ func TestTheOverviewNamesTheProgramsOwnWindow(t *testing.T) {
 		t.Errorf("with the record off: %+v", got)
 	}
 	ta.call("POST", "/api/record/state", `{"on":true}`, nil)
-	if got := seen(); got != [2]openWin{{"Deep Focus", ""}, {"Deep Focus", ""}} {
+	if got := seen(); got != [2]openWin{{"CYBERFOCUS", ""}, {"CYBERFOCUS", ""}} {
 		t.Errorf("with the record on: %+v", got)
 	}
 }

@@ -18,6 +18,7 @@ import type { Music } from "./useMusic"
 /** Play or pause, and next: on Today, on the Music screen and, quieter, in the block. */
 export function PlayBar({ music, keys, quiet = false }: { music: Music; keys: boolean; quiet?: boolean }) {
   const variant = quiet ? "ghost" : "outline"
+  const icon = music.playing ? <Pause /> : <Play />
   const hint = (letter: string) =>
     keys && (
       <Kbd aria-hidden="true">
@@ -27,7 +28,8 @@ export function PlayBar({ music, keys, quiet = false }: { music: Music; keys: bo
   return (
     <>
       <Button variant={variant} size="lg" onClick={music.toggle}>
-        {music.playing ? <Pause /> : <Play />}
+        {/* Outside a block the icon swaps softly (transitions.dev, icon swap); in it, where only the timer moves, it just changes. */}
+        {quiet ? icon : <span key={String(music.playing)} aria-hidden="true" data-motion="swap">{icon}</span>}
         {music.playing ? "Pause music" : "Play music"}
         {hint("M")}
       </Button>
@@ -40,8 +42,11 @@ export function PlayBar({ music, keys, quiet = false }: { music: Music; keys: bo
   )
 }
 
-/** What plays, and why something did not: after a video that could not play, both. */
-export function NowPlaying({ music, className }: { music: Music; className?: string }) {
+/**
+ * What plays, and why something did not: after a video that could not play, both.
+ * With `shimmer`, never in a block, a new track's title catches the light twice as it starts (transitions.dev, shimmer text).
+ */
+export function NowPlaying({ music, className, shimmer = false }: { music: Music; className?: string; shimmer?: boolean }) {
   return (
     <>
       {music.trouble && (
@@ -50,7 +55,9 @@ export function NowPlaying({ music, className }: { music: Music; className?: str
         </p>
       )}
       {music.on && (
-        <p className={cn("text-sm text-muted-foreground", className)}>{`${music.playing ? "Playing" : "Paused"}: ${music.on}`}</p>
+        <p key={music.on} data-motion={shimmer && music.playing ? "shimmer" : undefined} className={cn("text-sm text-muted-foreground", className)}>
+          {`${music.playing ? "Playing" : "Paused"}: ${music.on}`}
+        </p>
       )}
     </>
   )
@@ -133,7 +140,9 @@ function Row({ track, index, count, music, editing, onEdit, onName, onMove, onRe
         aria-label={`${playing ? "Pause" : "Play"} ${track.title}`}
         onClick={() => music.play(track.id)}
       >
-        {playing ? <Pause /> : <Play />}
+        <span key={String(playing)} aria-hidden="true" data-motion="swap">
+          {playing ? <Pause /> : <Play />}
+        </span>
       </Button>
       {editing ? (
         <NameField track={track} onDone={onName} />
@@ -276,7 +285,7 @@ export function MusicSection({ tracks, music, keys, carry, dispatch, notify }: P
       <section aria-labelledby="h-music">
         {head}
         <p className="text-muted-foreground">
-          YouTube does not play in a page opened from disk. Start the Deep Focus app and use it there.
+          YouTube does not play in a page opened from disk. Start the CYBERFOCUS app and use it there.
         </p>
         <p className="mt-2">
           <a
@@ -322,7 +331,7 @@ export function MusicSection({ tracks, music, keys, carry, dispatch, notify }: P
         <>
           <div className="mb-2 flex flex-wrap items-center gap-2">
             <PlayBar music={music} keys={keys} />
-            <NowPlaying music={music} />
+            <NowPlaying music={music} shimmer />
           </div>
           <Reorder.Group
             as="ul"

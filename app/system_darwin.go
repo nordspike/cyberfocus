@@ -166,7 +166,7 @@ func listFrom(out []byte) ([]Front, []bool) {
 // alert shows why the program could not start: started from the Finder there is no terminal.
 func alert(text string) {
 	text = strings.NewReplacer(`\`, `\\`, `"`, `\"`).Replace(text)
-	exec.Command("osascript", "-e", `display alert "Deep Focus" message "`+text+`"`).Run()
+	exec.Command("osascript", "-e", `display alert "CYBERFOCUS" message "`+text+`"`).Run()
 }
 
 // Close asks an app to end, the way a log-out does. It saves nothing, so the list is for apps with nothing to save.

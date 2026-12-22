@@ -32,7 +32,7 @@ func handler(page []byte, port int, build string, quit func(), api http.Handler)
 			http.Redirect(w, r, "http://"+home+"/", http.StatusTemporaryRedirect)
 		case r.Host != home:
 			// A page elsewhere can point a name of its own at 127.0.0.1. It gets nothing.
-			http.Error(w, "Deep Focus answers on this computer only.", http.StatusForbidden)
+			http.Error(w, "CYBERFOCUS answers on this computer only.", http.StatusForbidden)
 		case r.URL.Path == "/quit" && r.Method == http.MethodPost && r.Header.Get("X-Deep-Focus-Quit") == "1":
 			// A newer copy of the program asks this one to make way. A page in the browser cannot:
 			// a form cannot send the mark, and a script that sets it must ask leave first, which nothing here gives.

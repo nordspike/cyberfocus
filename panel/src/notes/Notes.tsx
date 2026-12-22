@@ -1,4 +1,5 @@
 import { Search, SquarePen, Trash2, X } from "lucide-react"
+import { AnimatePresence, motion } from "motion/react"
 import { useCallback, useEffect, useLayoutEffect, useState } from "react"
 import type { ClipboardEvent, KeyboardEvent } from "react"
 
@@ -7,6 +8,7 @@ import { cn } from "cn"
 import type { Reach } from "@/api/program"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { soft, still } from "@/lib/motion"
 import { clockAt, dateLabel, dayKey, plural, shortDay } from "@/lib/time"
 import { Absent, Page } from "@/shell/Page"
 
@@ -86,6 +88,13 @@ type Props = {
 export function Notes({ book, reach, now, notify }: Props) {
   const { list, cur, load, open, create, edit, addPic, peek } = book
   const [find, setFind] = useState("")
+  // The words of a search just cleared, while they dissolve (transitions.dev, input clear with dissolve). Not where less motion is asked for.
+  const [gone, setGone] = useState<{ text: string; n: number } | null>(null)
+  useEffect(() => {
+    if (!gone) return
+    const t = window.setTimeout(() => setGone(null), 400)
+    return () => window.clearTimeout(t)
+  }, [gone])
   // Why a picture or a delete was refused, and whether a picture is on its way.
   const [said, setSaid] = useState("")
   const [adding, setAdding] = useState(false)
@@ -258,32 +267,43 @@ export function Notes({ book, reach, now, notify }: Props) {
               aria-label="Search the notes"
               placeholder="Search"
               value={find}
-              onChange={(e) => setFind(e.target.value)}
+              onChange={(e) => {
+                if (!e.target.value && find.trim() && !still()) setGone({ text: find, n: (gone?.n ?? 0) + 1 })
+                setFind(e.target.value)
+              }}
               className="h-9 border-transparent bg-muted pl-9 text-base md:text-base"
             />
+            {gone && (
+              <span key={gone.n} aria-hidden="true" data-motion="dissolve" className="pointer-events-none absolute inset-y-0 left-9 flex items-center truncate">
+                {gone.text}
+              </span>
+            )}
           </div>
           {shown.length > 0 ? (
             <ul aria-label="Notes" className="-m-1 grid max-h-56 overflow-auto p-1 wide:max-h-[calc(100vh-18rem)]">
-              {shown.map(({ n, b }, k) => {
-                const on = n.id === cur?.id
-                return (
-                  // A hairline between two notes, and none at the open one: it is the filled row.
-                  <li key={n.id} className={cn("border-t", k === 0 || on || shown[k - 1].n.id === cur?.id ? "border-transparent" : "border-border")}>
-                    <button
-                      type="button"
-                      aria-current={on ? "true" : undefined}
-                      onClick={() => open(n.id)}
-                      className={cn("grid w-full rounded-lg px-3 py-2 text-left", on ? "bg-muted" : "hover:bg-muted/50")}
-                    >
-                      <span className="truncate font-semibold">{b.title}</span>
-                      <span className={cn(QUIET, "truncate")}>
-                        <span className="text-foreground">{when(n.changed)}</span>
-                        {b.more && ` ${b.more}`}
-                      </span>
-                    </button>
-                  </li>
-                )
-              })}
+              {/* A note that comes into the list slides in; the list as it opens does not (transitions.dev, list row enter). */}
+              <AnimatePresence initial={false}>
+                {shown.map(({ n, b }, k) => {
+                  const on = n.id === cur?.id
+                  return (
+                    // A hairline between two notes, and none at the open one: it is the filled row.
+                    <motion.li key={n.id} {...soft("row")} exit={undefined} className={cn("border-t", k === 0 || on || shown[k - 1].n.id === cur?.id ? "border-transparent" : "border-border")}>
+                      <button
+                        type="button"
+                        aria-current={on ? "true" : undefined}
+                        onClick={() => open(n.id)}
+                        className={cn("grid w-full rounded-lg px-3 py-2 text-left", on ? "bg-muted" : "hover:bg-muted/50")}
+                      >
+                        <span className="truncate font-semibold">{b.title}</span>
+                        <span className={cn(QUIET, "truncate")}>
+                          <span className="text-foreground">{when(n.changed)}</span>
+                          {b.more && ` ${b.more}`}
+                        </span>
+                      </button>
+                    </motion.li>
+                  )
+                })}
+              </AnimatePresence>
             </ul>
           ) : (
             <p className={QUIET}>{q ? `No note holds “${find.trim()}”.` : "Nothing is written down yet."}</p>

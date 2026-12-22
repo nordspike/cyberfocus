@@ -51,10 +51,10 @@ export function Today({ state, now, note, music, program, extension, own, dispat
       <Lines lines={state.lines} keys={state.keys} dispatch={dispatch} notify={notify} onStart={onStart} />
       {/* The cue, as Atomic Habits stacks it on what he already does. */}
       <section aria-label="Cue" className="grid gap-3 rounded-lg border px-4 py-3">
-        <p className="text-lg">After I sit down and open Deep Focus, I start a block.</p>
+        <p className="text-lg">After I sit down and open CYBERFOCUS, I start a block.</p>
         {missed && <p>Yesterday was missed. Today's block can be 25 minutes.</p>}
         <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <Button id="start-block" size="lg" onClick={onStart}>
+          <Button id="start-block" size="lg" data-motion="press" onClick={onStart}>
             <Play />
             Start a block
             {state.keys && <Kbd aria-hidden="true">B</Kbd>}
@@ -69,7 +69,7 @@ export function Today({ state, now, note, music, program, extension, own, dispat
       {music.can && state.music.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
           <PlayBar music={music} keys={state.keys} />
-          <NowPlaying music={music} />
+          <NowPlaying music={music} shimmer />
         </div>
       )}
     </Page>

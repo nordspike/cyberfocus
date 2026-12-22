@@ -1,9 +1,9 @@
 # Security
 
-## What Deep Focus is
+## What CYBERFOCUS is
 
 A local desktop program (Windows + macOS) that runs a web panel on `127.0.0.1:47800` only.
-There is no Deep Focus server. No account is required. No telemetry is sent.
+There is no CYBERFOCUS server. No account is required. No telemetry is sent.
 
 ## Watch the packets
 
@@ -33,7 +33,7 @@ critical issues within 14 days. Please do not open a public issue for a vulnerab
 1. **Localhost only.** The panel binds to loopback; it is never exposed to a network.
 2. **No telemetry.** No analytics, no crash reporting, no identifiers.
 3. **Data stays in the user's own folder** (`~/Library/Application Support/Deep Focus`,
-   `%LocalAppData%\Deep Focus`) and is readable only by that OS user.
+   `%LocalAppData%\CYBERFOCUS`) and is readable only by that OS user.
 4. **Keys are kept locally.** Any third-party key (e.g. a task-system key) stays in the data folder,
    is never returned to the UI, and is sent only to the configured endpoint.
 5. **Updates are signed.** An installed copy only accepts a release signed by Nordspike.

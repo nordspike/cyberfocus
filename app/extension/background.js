@@ -1,4 +1,4 @@
-// Deep Focus, the extension. It decides nothing: it tells the program on this computer which tabs are open
+// CYBERFOCUS, the extension. It decides nothing: it tells the program on this computer which tabs are open
 // and which one is in front, and sends back to the "closed" page the tabs the program names.
 // Nothing goes anywhere but 127.0.0.1, and the text after "?" in an address never leaves the browser.
 
@@ -74,7 +74,7 @@ async function report() {
       chrome.tabs.update(tab.id, { url: APP + "/closed?site=" + encodeURIComponent(tab.site) }).catch(() => {})
     }
   } catch {
-    // Deep Focus is not running on this computer: nothing is closed and nothing is told.
+    // CYBERFOCUS is not running on this computer: nothing is closed and nothing is told.
   } finally {
     busy = false
     if (again) {

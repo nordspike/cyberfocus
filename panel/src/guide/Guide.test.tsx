@@ -33,7 +33,7 @@ it("is the last place, under the number 8, after Settings", async () => {
   ])
   await user.keyboard("8")
   expect(await screen.findByRole("heading", { level: 1, name: "Guide" })).toHaveFocus()
-  expect(document.title).toBe("Guide · Deep Focus")
+  expect(document.title).toBe("Guide · CYBERFOCUS")
 })
 
 it("has a part for the day, for each screen that needs words, and for this computer", () => {
@@ -96,8 +96,8 @@ it("says how to tell that this copy is the newest", () => {
 
 it("says how it gets onto the taskbar on Windows, and that it opens at sign-in", () => {
   setup()
-  expect(part("On Windows")).toHaveTextContent("Deep Focus opens when you sign in, for as long as Start at login is on in Settings.")
-  expect(part("On Windows")).toHaveTextContent("To keep it on the taskbar: open Start, type Deep Focus, right-click it and choose Pin to taskbar.")
+  expect(part("On Windows")).toHaveTextContent("CYBERFOCUS opens when you sign in, for as long as Start at login is on in Settings.")
+  expect(part("On Windows")).toHaveTextContent("To keep it on the taskbar: open Start, type CYBERFOCUS, right-click it and choose Pin to taskbar.")
 })
 
 it("says where to look and what to send when a part does not work", () => {

@@ -39,6 +39,8 @@ export default defineConfig({
     // The suites type into real components. On a Mac short of memory, side by side they starve each other:
     // one file at a time, and a test may take its minute.
     fileParallelism: false,
+    // The motion file's test reads its rules as text.
+    css: { include: [/motion\.css/] },
     testTimeout: 60_000,
   },
 })

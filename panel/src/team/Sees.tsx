@@ -1,4 +1,4 @@
-import { ChevronLeft, Save } from "lucide-react"
+import { ChevronDown, ChevronLeft, Save } from "lucide-react"
 import { useEffect, useState } from "react"
 import type { ReactNode } from "react"
 
@@ -30,17 +30,23 @@ const STATES: [string, string][] = [
   ["paused", "Paused"],
   ["asleep", "Asleep"],
   ["off", "Computer off"],
-  ["norun", "Deep Focus not running"],
+  ["norun", "CYBERFOCUS not running"],
   ["recoff", "Record off"],
 ]
 const LETTERS: Record<string, string> = { a: "active", i: "idle", p: "paused", z: "asleep", o: "off", n: "not running" }
 
+/** One part of the report. All open as the screen opens; a click on its title folds it away (transitions.dev, accordion). */
 const Part = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
-  <section aria-labelledby={`s-${id}`} className="grid gap-2">
-    <h2 id={`s-${id}`} className={H2}>
-      {title}
-    </h2>
-    {children}
+  <section aria-labelledby={`s-${id}`}>
+    <details open data-motion="accordion">
+      <summary className="flex cursor-pointer items-center gap-2">
+        <ChevronDown aria-hidden="true" className="size-4" />
+        <h2 id={`s-${id}`} className={H2}>
+          {title}
+        </h2>
+      </summary>
+      <div className="mt-2 grid gap-2">{children}</div>
+    </details>
   </section>
 )
 

@@ -55,7 +55,7 @@ function Text({ lines, from, can, onTick }: { lines: string[]; from: number; can
         const on = step[2] !== undefined && step[2] !== " "
         return (
           <div key={n} className="flex items-start gap-3" style={{ marginLeft: `${Math.min(step[1].length, 8) * 0.5}rem` }}>
-            <Checkbox id={`step-${n}`} checked={on} disabled={!can} onCheckedChange={(to) => onTick(n, line, to === true)} />
+            <Checkbox data-motion="tick" id={`step-${n}`} checked={on} disabled={!can} onCheckedChange={(to) => onTick(n, line, to === true)} />
             <label htmlFor={`step-${n}`} className={cn("min-w-0 max-w-prose flex-1 pt-0.5 [overflow-wrap:anywhere]", on && "text-muted-foreground line-through")}>
               {words(step[3])}
             </label>
@@ -89,7 +89,7 @@ export function Task({ task, ask, when, today, onTask, onToday, onBack, notify }
           return
         }
         const error = (a.data as { error?: unknown } | null)?.error
-        notify(typeof error === "string" ? error : "Deep Focus could not do that.")
+        notify(typeof error === "string" ? error : "CYBERFOCUS could not do that.")
         // The CRM's text is no longer the one shown here: it is read again.
         if (a.status === 409 && "tick" in what) return ask("/api/task", { id: task.id }).then((b) => void (b.ok && onTask(b.data as OneTask)))
       })

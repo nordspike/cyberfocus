@@ -50,13 +50,14 @@ export function Reward({ streak, sound, chime, keys, onClose }: Props) {
           }}
         >
           <DialogTitle className="flex items-center justify-center gap-2 text-2xl font-semibold">
-            <Check className="size-6" />
+            <Check data-motion="check" className="size-6" />
             Block done.
           </DialogTitle>
-          <p>
+          {/* The check lands, then the lines come up after it (transitions.dev, success check and texts reveal). */}
+          <p data-motion="text" style={{ animationDelay: "150ms" }}>
             Blocks this week: {streak.week} · Days in a row: {streak.days}
           </p>
-          <DialogDescription className="text-lg text-foreground">Say it out loud: I did the hard thing. Block done.</DialogDescription>
+          <DialogDescription data-motion="text" style={{ animationDelay: "250ms" }} className="text-lg text-foreground">Say it out loud: I did the hard thing. Block done.</DialogDescription>
           <p className="mt-2">
             <Button size="lg" onClick={onClose}>
               Said it

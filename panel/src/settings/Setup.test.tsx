@@ -42,7 +42,7 @@ it("shows the gate green only when a browser proved it, and the check address un
   expect(within(box).getByRole("link", { name: "the extension" })).toHaveAttribute("href", "#blocking")
   program.status = { ...program.status, gate: "proven", gateProven: start }
   await user.click(screen.getByRole("button", { name: "Look again" }))
-  expect(await within(box).findByText(/Proven: a browser on this computer obeys Deep Focus\./)).toBeInTheDocument()
+  expect(await within(box).findByText(/Proven: a browser on this computer obeys CYBERFOCUS\./)).toBeInTheDocument()
   expect(within(box).queryByText("http://check.deepfocus.invalid/")).not.toBeInTheDocument()
   expect(within(box).queryByRole("link", { name: "the extension" })).not.toBeInTheDocument()
 })
@@ -66,7 +66,7 @@ it("Blocking says every browser is closed only when the gate is proven, and the 
 
 it("Blocking leaves the extension steps out once the gate is proven", async () => {
   setup({ gate: "proven", rule: RULE }, "#blocking")
-  expect(await screen.findByText(/Every browser on this computer: the listed sites are closed by Deep Focus itself/)).toBeInTheDocument()
+  expect(await screen.findByText(/Every browser on this computer: the listed sites are closed by CYBERFOCUS itself/)).toBeInTheDocument()
   expect(screen.queryByRole("list", { name: "Set up a browser" })).not.toBeInTheDocument()
 })
 

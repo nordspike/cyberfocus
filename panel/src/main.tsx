@@ -2,6 +2,7 @@ import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
 
 import "./index.css"
+import "./motion.css"
 import { App, pageAsk } from "./App.tsx"
 import { CheckinWindow } from "./checkin/Checkin.tsx"
 import { settle, take } from "./state/carry.ts"

@@ -13,7 +13,7 @@ import (
 
 // A window of its own. A browser of the Chromium family shows a page without tabs or an address field when it is
 // started with --app. Windows carries one, Edge, so the window is Edge's whatever browser this person opens links
-// with, in a profile that is Deep Focus' own: the lines live in Deep Focus' folder, and no browser's own data,
+// with, in a profile that is CYBERFOCUS' own: the lines live in CYBERFOCUS' folder, and no browser's own data,
 // extensions or sign-in come into it. The extension stays in the browsers it closes sites in, and talks to the program.
 
 // How long a window that was asked for gets to show the page before the tab opens in its place.
@@ -49,7 +49,7 @@ func edge(env func(string) string) string {
 }
 
 // windowBy says which program gives the panel a window of its own and how it is asked, or "" when none can:
-// Edge with a profile in Deep Focus' folder `dir`, or without Edge the browser that opens links, when it is one that can.
+// Edge with a profile in CYBERFOCUS' folder `dir`, or without Edge the browser that opens links, when it is one that can.
 // The address carries a mark, by which the program counts the windows that took the page (shownAt). In Edge's
 // profile it is "window": the panel then knows it is in no browser of his, and asks for no extension.
 func windowBy(url, dir, edge, link string) (string, []string) {

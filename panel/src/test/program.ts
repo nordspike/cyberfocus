@@ -2,7 +2,7 @@ import type { Answer, Ask, Day, Open, Rule, Status, System, CheckSet } from "@/a
 import type { Note } from "@/notes/useNotebook"
 import type { TaskList } from "@/tasks/Tasks"
 
-const EXE = "C:\\Users\\Alex\\AppData\\Local\\Deep Focus\\app\\DeepFocus-0a1b2c3d4e5f.exe"
+const EXE = "C:\\Users\\Alex\\AppData\\Local\\CYBERFOCUS\\app\\DeepFocus-0a1b2c3d4e5f.exe"
 
 /** The overview of an installed copy on Windows where every part works. */
 export const SYSTEM: System = {
@@ -12,7 +12,7 @@ export const SYSTEM: System = {
   started: new Date(2026, 11, 8, 8, 30).getTime(),
   port: 47800,
   exe: EXE,
-  dir: "C:\\Users\\Alex\\AppData\\Local\\Deep Focus",
+  dir: "C:\\Users\\Alex\\AppData\\Local\\CYBERFOCUS",
   installed: true,
   login: { can: true, on: true, path: EXE, here: true, error: "" },
   update: { can: true, why: "", repo: "nordspike/cyberfocus", token: false, checked: 0, said: "", newest: false },

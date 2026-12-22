@@ -121,20 +121,20 @@ it("does not ask the program while the page is out of view", async () => {
 
 it("says the program does not answer when what is on its port refuses the question", async () => {
   setup({ ...fakeProgram(), ask: async () => ({ ok: false, status: 403, data: null }) })
-  expect(await screen.findByText("Deep Focus does not answer")).toBeInTheDocument()
+  expect(await screen.findByText("CYBERFOCUS does not answer")).toBeInTheDocument()
 })
 
 it("says the program does not answer", async () => {
   const program = fakeProgram()
   program.down = true
   setup(program)
-  expect(await screen.findByText("Deep Focus does not answer")).toBeInTheDocument()
-  expect(screen.getByText("Nothing is closed by it now. Open the Deep Focus app again, then reload this page.")).toBeInTheDocument()
+  expect(await screen.findByText("CYBERFOCUS does not answer")).toBeInTheDocument()
+  expect(screen.getByText("Nothing is closed by it now. Open the CYBERFOCUS app again, then reload this page.")).toBeInTheDocument()
 })
 
 it("says this browser has no extension, with the way to set it up", async () => {
   const { user } = setup(fakeProgram(), null)
-  const line = (await screen.findByText(/This browser has no Deep Focus extension, so sites stay open in it\./)).closest("p")!
+  const line = (await screen.findByText(/This browser has no CYBERFOCUS extension, so sites stay open in it\./)).closest("p")!
   await user.click(within(line).getByRole("link", { name: "Set it up" }))
   expect(await screen.findByRole("heading", { level: 1, name: "Blocking" })).toBeInTheDocument()
 })
@@ -146,11 +146,11 @@ it("does not warn of a missing extension when the listed sites are closed in eve
   unmount()
 })
 
-it("does not ask Deep Focus' own window for an extension: it says when no browser reports", async () => {
+it("does not ask CYBERFOCUS' own window for an extension: it says when no browser reports", async () => {
   const { user, unmount } = setup(fakeProgram(), null, HOME, true)
   await screen.findByText("Nothing is closed now")
-  expect(screen.queryByText(/This browser has no Deep Focus extension/)).not.toBeInTheDocument()
-  const line = screen.getByText(/No browser has reported to Deep Focus, so sites stay open\./).closest("p")!
+  expect(screen.queryByText(/This browser has no CYBERFOCUS extension/)).not.toBeInTheDocument()
+  const line = screen.getByText(/No browser has reported to CYBERFOCUS, so sites stay open\./).closest("p")!
   await user.click(within(line).getByRole("link", { name: "Set it up" }))
   expect(await screen.findByRole("heading", { level: 1, name: "Blocking" })).toBeInTheDocument()
   unmount()
@@ -225,7 +225,7 @@ it("says in the block that nothing is closed while the program does not answer, 
   await screen.findByText("Nothing is closed now")
   program.down = true
   const block = await begin(user)
-  expect(await within(block).findByRole("alert")).toHaveTextContent("Nothing is closed. Deep Focus on this computer does not answer.")
+  expect(await within(block).findByRole("alert")).toHaveTextContent("Nothing is closed. CYBERFOCUS on this computer does not answer.")
   program.down = false
   document.dispatchEvent(new Event("visibilitychange"))
   await waitFor(() => expect(program.status).toMatchObject({ closed: true, until: start + 60 * MIN, goal: "Write the offer" }))
@@ -241,16 +241,16 @@ it("says so in the block when the program stops answering in the middle of it", 
   expect(within(block).queryByRole("alert")).not.toBeInTheDocument()
   program.down = true
   document.dispatchEvent(new Event("visibilitychange"))
-  expect(await within(block).findByRole("alert")).toHaveTextContent("Nothing is closed. Deep Focus on this computer does not answer.")
+  expect(await within(block).findByRole("alert")).toHaveTextContent("Nothing is closed. CYBERFOCUS on this computer does not answer.")
 })
 
 it("says in the block what the program said when it refuses the block", async () => {
   const program = fakeProgram()
   const { user } = setup(program)
   await screen.findByText("Nothing is closed now")
-  program.refuse = "The block could not be saved, so a restart of Deep Focus would forget it."
+  program.refuse = "The block could not be saved, so a restart of CYBERFOCUS would forget it."
   const block = await begin(user)
-  expect(await within(block).findByRole("alert")).toHaveTextContent(/^The block could not be saved, so a restart of Deep Focus would forget it\.$/)
+  expect(await within(block).findByRole("alert")).toHaveTextContent(/^The block could not be saved, so a restart of CYBERFOCUS would forget it\.$/)
 })
 
 it("says nothing of the kind in a block on a page the app does not serve", async () => {

@@ -78,7 +78,7 @@ export function Guide() {
         <Part id="blocking" title="Blocking">
           <p>One list of sites and apps. It is closed in every block, and in daily hours if you set them.</p>
           <p>
-            On Windows the listed sites are closed in every browser by Deep Focus itself, once a browser has proved it. Until then the Deep Focus
+            On Windows the listed sites are closed in every browser by CYBERFOCUS itself, once a browser has proved it. Until then the CYBERFOCUS
             extension, added once to a browser, closes them. Blocking says how, in three steps.
           </p>
           <p>A listed app is asked to quit, and is not asked to save first: list only what holds no work.</p>
@@ -108,8 +108,8 @@ export function Guide() {
           <p>Settings says under Version whether this copy is up to date, and Check now asks at once.</p>
         </Part>
         <Part id="windows" title="On Windows">
-          <p>Deep Focus opens when you sign in, for as long as Start at login is on in Settings.</p>
-          <p>To keep it on the taskbar: open Start, type Deep Focus, right-click it and choose Pin to taskbar.</p>
+          <p>CYBERFOCUS opens when you sign in, for as long as Start at login is on in Settings.</p>
+          <p>To keep it on the taskbar: open Start, type CYBERFOCUS, right-click it and choose Pin to taskbar.</p>
           <p>A second start opens a second window. Close the one you do not need: both show the same lines.</p>
         </Part>
         <Part id="trouble" title="When a part does not work">

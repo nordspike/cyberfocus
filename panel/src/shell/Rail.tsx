@@ -47,7 +47,7 @@ export function Rail({ screen, keys, record, slim, onSlim, onKeys, hide }: Props
     >
       <p className={cn("flex items-center gap-2 px-2 text-lg font-semibold wide:pb-3", slim && "wide:justify-center")}>
         <Mark className="size-5 shrink-0" />
-        <span className={name}>Deep Focus</span>
+        <span className={name}>CYBERFOCUS</span>
       </p>
       <nav aria-label="Screens" className="flex flex-wrap gap-1 wide:grid">
         {SCREENS.map((s, i) => {

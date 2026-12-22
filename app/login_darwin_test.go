@@ -14,7 +14,7 @@ func TestTheMacsLoginItemIsWrittenReadAndTakenOff(t *testing.T) {
 		t.Fatalf("before = %q, %v", p, err)
 	}
 	// A path with the signs a property list gives a meaning to.
-	path := `/Users/me/Apps & "tools" <new>/Deep Focus.app/Contents/MacOS/deepfocus`
+	path := `/Users/me/Apps & "tools" <new>/CYBERFOCUS.app/Contents/MacOS/deepfocus`
 	if err := m.Set(path); err != nil {
 		t.Fatal(err)
 	}

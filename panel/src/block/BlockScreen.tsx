@@ -1,13 +1,12 @@
 import { Check, Hourglass, Maximize, Pencil } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
-import { useEffect, useRef, useState } from "react"
+import { memo, useEffect, useRef, useState } from "react"
 import type { FormEvent, KeyboardEvent, ReactNode } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Kbd } from "@/components/ui/kbd"
-import { SlidingNumber } from "@/components/ui/sliding-number"
 import { TextEffect } from "@/components/ui/text-effect"
 import { TransitionPanel } from "@/components/ui/transition-panel"
 import { cap as printed } from "@/lib/keys"
@@ -98,6 +97,18 @@ function Counted({ text, children }: { text: string; children: ReactNode }) {
   )
 }
 
+/** The timer's figures: each one is drawn anew, and rolls in, only when it changes (transitions.dev, spinning counter). */
+const Roll = memo(function Roll({ value, pad = 1 }: { value: number; pad?: number }) {
+  const digits = String(value).padStart(pad, "0").split("")
+  return (
+    <span data-motion="roll" className="inline-flex">
+      {digits.map((d, i) => (
+        <span key={`${digits.length - i}${d}`}>{d}</span>
+      ))}
+    </span>
+  )
+})
+
 function Work({ block, now, keys, music, go }: Pick<Props, "block" | "now" | "keys" | "music"> & { go: Go }) {
   const h1 = useArrive<HTMLHeadingElement>()
   const min = blockMinutes(block, now)
@@ -105,10 +116,14 @@ function Work({ block, now, keys, music, go }: Pick<Props, "block" | "now" | "ke
     <>
       <p className={QUIET}>
         <Counted text={`${min} of ${block.len} min`}>
-          <SlidingNumber value={min} />
+          <Roll value={min} />
           <span>of {block.len} min</span>
         </Counted>
       </p>
+      {/* How far the block is, eased on once a minute (transitions.dev, progress bar). */}
+      <span aria-hidden="true" data-motion="bar" className="mx-auto mt-2 block h-0.5 w-40 overflow-hidden bg-muted">
+        <span className="block h-full bg-foreground" style={{ transform: `scaleX(${Math.min(1, min / block.len)})` }} />
+      </span>
       <h1 ref={h1} tabIndex={-1} className={BIG}>
         <TextEffect as="span" per="word" preset="fade">
           {block.goal}
@@ -300,8 +315,8 @@ function Break({ block, now, keys, rest, origin, music, whole, go, dispatch }: O
         {left > 0 ? (
           <Counted text={mmss(left)}>
             <span className="inline-flex items-center">
-              <SlidingNumber value={Math.floor(seconds / 60)} />:
-              <SlidingNumber value={seconds % 60} padStart />
+              <Roll value={Math.floor(seconds / 60)} />:
+              <Roll value={seconds % 60} pad={2} />
             </span>
           </Counted>
         ) : (
@@ -445,18 +460,21 @@ export function BlockScreen({ block, now, keys, rest, origin, music, unclosed, d
             {unclosed}
           </p>
         )}
-        <TransitionPanel
-          activeIndex={VIEWS.indexOf(block.view)}
-          variants={PANEL}
-          transition={{ duration: 0.22, ease: "easeOut" }}
-          className="w-[min(44rem,100%)] text-center"
-        >
-          <Work block={block} now={now} keys={keys} music={music} go={go} />
-          <Write {...shared} more={false} />
-          <Write {...shared} more />
-          <Break {...shared} keys={keys} rest={rest} origin={origin} music={music} whole={whole} />
-          <End {...shared} keys={keys} />
-        </TransitionPanel>
+        {/* The block rises into view as it starts (transitions.dev, panel reveal). */}
+        <div data-motion="reveal" className="w-[min(44rem,100%)]">
+          <TransitionPanel
+            activeIndex={VIEWS.indexOf(block.view)}
+            variants={PANEL}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="text-center"
+          >
+            <Work block={block} now={now} keys={keys} music={music} go={go} />
+            <Write {...shared} more={false} />
+            <Write {...shared} more />
+            <Break {...shared} keys={keys} rest={rest} origin={origin} music={music} whole={whole} />
+            <End {...shared} keys={keys} />
+          </TransitionPanel>
+        </div>
       </DialogContent>
     </Dialog>
   )

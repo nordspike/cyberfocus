@@ -47,7 +47,7 @@ it("is the sixth place, under the number 6, and Settings is the seventh", async 
   expect(within(nav).getAllByRole("link").map((a) => a.textContent)).toEqual(["Today1", "Week2", "Blocking3", "Music4", "Notes5", "Tasks6", "Settings7", "Guide8"])
   await user.keyboard("6")
   expect(await screen.findByRole("heading", { level: 1, name: "Tasks" })).toHaveFocus()
-  await waitFor(() => expect(document.title).toBe("Tasks · Deep Focus"))
+  await waitFor(() => expect(document.title).toBe("Tasks · CYBERFOCUS"))
   await user.keyboard("7")
   expect(await screen.findByRole("heading", { level: 1, name: "Settings" })).toHaveFocus()
 })
@@ -262,5 +262,5 @@ it("says so when the program does not take the key", async () => {
 it("has no task list in a copy opened from disk", async () => {
   window.location.hash = "#tasks"
   render(<App storage={memoryStorage()} clock={() => start} ask={null} />)
-  expect(await screen.findByText("This page is not served by the Deep Focus app, so there is no task list here.")).toBeInTheDocument()
+  expect(await screen.findByText("This page is not served by the CYBERFOCUS app, so there is no task list here.")).toBeInTheDocument()
 })

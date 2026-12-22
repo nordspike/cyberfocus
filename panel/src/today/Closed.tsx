@@ -15,7 +15,7 @@ type Props = {
   program: Program
   /** The extension's version in this browser, or null without it. */
   extension: string | null
-  /** Deep Focus' own window: it takes no extension, so what counts is whether any browser reports. */
+  /** CYBERFOCUS' own window: it takes no extension, so what counts is whether any browser reports. */
   own: boolean
   now: number
   /** The link that takes a copy opened from disk to the app, or "". */
@@ -50,19 +50,19 @@ export function ClosedLine({ program, extension, own, now, carry }: Props) {
           </a>
         </>
       ) : (
-        "Sites close when the Deep Focus app serves this page."
+        "Sites close when the CYBERFOCUS app serves this page."
       )
     )
   }
   if (reach === "down") {
     return line(
       <TriangleAlert className="size-8 flex-none" />,
-      "Deep Focus does not answer",
-      "Nothing is closed by it now. Open the Deep Focus app again, then reload this page.",
+      "CYBERFOCUS does not answer",
+      "Nothing is closed by it now. Open the CYBERFOCUS app again, then reload this page.",
       true
     )
   }
-  if (!status) return line(open, "Deep Focus", "Asking what is closed.")
+  if (!status) return line(open, "CYBERFOCUS", "Asking what is closed.")
 
   const { count, n } = listed(status.rule)
   const closed = status.closed && status.until > now
@@ -93,7 +93,7 @@ export function ClosedLine({ program, extension, own, now, carry }: Props) {
         <p className="flex items-center gap-2">
           <TriangleAlert className="size-5 flex-none" />
           <span>
-            {own ? "No browser has reported to Deep Focus, so sites stay open." : "This browser has no Deep Focus extension, so sites stay open in it."}{" "}
+            {own ? "No browser has reported to CYBERFOCUS, so sites stay open." : "This browser has no CYBERFOCUS extension, so sites stay open in it."}{" "}
             <a href="#blocking" className={LINK}>
               Set it up
             </a>

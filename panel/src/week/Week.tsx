@@ -154,7 +154,7 @@ function RecordSwitch({ program, now }: { program: Program; now: number }) {
   )
 }
 
-const NOT_ONE = "That file is not a Deep Focus report."
+const NOT_ONE = "That file is not a CYBERFOCUS report."
 const BLOCK_ROW = (b: BlockRecord) =>
   [`${shortDay(b.day)}, ${clockAt(b.started)}`, hm(b.min * 60), `${plural(b.steps, "step")}, ${pluralOrNo(b.breaks, "break")}`, b.end, b.goal]
     .filter(Boolean)
@@ -417,11 +417,12 @@ export function Week({ program, ask, blocks: own, lines, now, save, report, onRe
               Where it went
             </h2>
             <p className={`mb-2 ${QUIET}`}>{picked ? full(picked) : "The whole week"}</p>
-            <ul aria-labelledby="h-went" className="grid gap-1">
+            {/* The bars grow in, again for each day picked (transitions.dev, card resize). */}
+            <ul key={picked ?? "week"} aria-labelledby="h-went" className="grid gap-1">
               {list.map(([name, s]) => (
                 <li key={name} className="grid grid-cols-[minmax(0,14rem)_minmax(0,1fr)_4rem] items-center gap-3">
                   <span className="truncate">{name}</span>
-                  <span aria-hidden="true" className="h-2 bg-foreground" style={{ width: `${most ? (s / most) * 100 : 0}%` }} />
+                  <span aria-hidden="true" data-motion="grow" className="h-2 bg-foreground" style={{ width: `${most ? (s / most) * 100 : 0}%` }} />
                   <span className="text-right">{hm(s)}</span>
                 </li>
               ))}
@@ -433,7 +434,7 @@ export function Week({ program, ask, blocks: own, lines, now, save, report, onRe
             )}
             {gaps.slice(0, 5).map((g) => (
               <p key={g.from} className="text-muted-foreground">
-                Deep Focus was not running: {fromTo(g)}.
+                CYBERFOCUS was not running: {fromTo(g)}.
               </p>
             ))}
           </section>

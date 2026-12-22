@@ -165,7 +165,7 @@ func (c *CRM) Task(id, name string, tick *taskTick, done *bool, note *string) (t
 			return none, http.StatusBadRequest, "A note is one to 4,000 letters."
 		}
 		if name = clipText(name); name == "" {
-			name = "Deep Focus"
+			name = "CYBERFOCUS"
 		}
 		body := noted(task.Body, c.clock().Format("2 Jan 2006 15:04"), name, text)
 		if len(body) > taskMax {

@@ -243,7 +243,7 @@ func TestTheGateSaysWrittenObeyedOrProven(t *testing.T) {
 	}
 	said, _ := io.ReadAll(res.Body)
 	res.Body.Close()
-	if res.StatusCode != 200 || !strings.Contains(string(said), "This browser obeys Deep Focus") || g.dials() != 0 {
+	if res.StatusCode != 200 || !strings.Contains(string(said), "This browser obeys CYBERFOCUS") || g.dials() != 0 {
 		t.Errorf("the check page: %d %q, dials %d", res.StatusCode, said, g.dials())
 	}
 	if s := g.state(t); s.Gate != "proven" || s.GateProven != g.now.UnixMilli() {

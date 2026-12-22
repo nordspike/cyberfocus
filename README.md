@@ -63,7 +63,7 @@ opens. A harder guard comes later.
 Block list, hourly record, notes and settings stay on your machine:
 
 - macOS: `~/Library/Application Support/Deep Focus` (path kept for existing installs)
-- Windows: `%LocalAppData%\Deep Focus`
+- Windows: `%LocalAppData%\CYBERFOCUS`
 
 Music comes from YouTube and tasks come from the CRM you point it at. Nothing goes
 to NordSpike. See [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
@@ -95,6 +95,5 @@ team reports.
 
 ---
 
-*CyberFocus was previously called Deep Focus. v0.1.0 keeps the old display name
-inside the app window and the old local data folder so existing data is not lost;
-the public name, downloads and site are CyberFocus.*
+*CyberFocus was previously called CYBERFOCUS. v0.1.1 shows CYBERFOCUS in the app window; the local data folder keeps the old
+name so existing data is not lost.*

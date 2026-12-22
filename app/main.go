@@ -1,4 +1,4 @@
-// Deep Focus: the small app that serves the panel on this computer.
+// CYBERFOCUS: the small app that serves the panel on this computer.
 //
 // Started plainly it makes sure the server runs, opens the panel in the browser (on Windows in a window of its own) and ends.
 // The server is the same program with -serve: it stays, apart from the one that started it,
@@ -48,7 +48,7 @@ const lookEvery = 5 * time.Second
 
 const (
 	down    = iota // nothing answers
-	up             // Deep Focus answers
+	up             // CYBERFOCUS answers
 	foreign        // another program holds the port
 )
 
@@ -127,7 +127,7 @@ func main() {
 			err = writeExtension(dir)
 		}
 		if err != nil {
-			fail(fmt.Errorf("Deep Focus could not open its folder: %v.", err))
+			fail(fmt.Errorf("CYBERFOCUS could not open its folder: %v.", err))
 		}
 		// Where this copy lies, whether that is the program's own place, and the two things that follow from it:
 		// the entry that starts it at login, and updates. A copy on a folder of its own (a test, the demo) settles neither.
@@ -231,7 +231,7 @@ func main() {
 	}
 	if !unseen {
 		if err := open(url); err != nil {
-			fail(fmt.Errorf("Deep Focus runs at %s, but the browser could not be opened: %v.", url, err))
+			fail(fmt.Errorf("CYBERFOCUS runs at %s, but the browser could not be opened: %v.", url, err))
 		}
 	}
 }
@@ -269,19 +269,19 @@ func ready(url string, port int, build string, start func(int) error) error {
 	mine, _ := strconv.ParseInt(built, 10, 64)
 	switch {
 	case who == foreign:
-		return fmt.Errorf("Port %d on this computer is taken by another program, so Deep Focus cannot start.", port)
+		return fmt.Errorf("Port %d on this computer is taken by another program, so CYBERFOCUS cannot start.", port)
 	case who == up && (theirs == build || theirBuilt > mine):
 		// This build serves, or one built after it: a start never puts a computer back a release.
 		return nil
 	case who == up && !retire(url):
-		return errors.New("An older Deep Focus is still running and did not make way. Log out and back in, then open Deep Focus again.")
+		return errors.New("An older CYBERFOCUS is still running and did not make way. Log out and back in, then open CYBERFOCUS again.")
 	}
 	if err := start(port); err != nil {
-		return fmt.Errorf("Deep Focus could not start: %v.", err)
+		return fmt.Errorf("CYBERFOCUS could not start: %v.", err)
 	}
 	// A first start is slow where a virus scanner reads a new program before it lets it run.
 	if !wait(url, build, 15*time.Second) {
-		return errors.New("Deep Focus did not start within fifteen seconds.")
+		return errors.New("CYBERFOCUS did not start within fifteen seconds.")
 	}
 	return nil
 }

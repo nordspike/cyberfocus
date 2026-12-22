@@ -8,15 +8,15 @@ import { memoryStorage } from "@/test/storage"
 
 const start = new Date(2026, 11, 8, 10).getTime()
 
-it("is called Deep Focus, in the rail and on the tab", async () => {
+it("is called CYBERFOCUS, in the rail and on the tab", async () => {
   render(<App storage={memoryStorage()} clock={() => start} />)
-  expect(screen.getByText("Deep Focus")).toBeInTheDocument()
-  await waitFor(() => expect(document.title).toBe("Today · Deep Focus"))
+  expect(screen.getByText("CYBERFOCUS")).toBeInTheDocument()
+  await waitFor(() => expect(document.title).toBe("Today · CYBERFOCUS"))
 })
 
 it("carries Nordspike's N as its mark, drawn as nordspike.com draws it at small sizes", () => {
   render(<App storage={memoryStorage()} clock={() => start} />)
-  const mark = screen.getByText("Deep Focus").closest("p")!.querySelector('svg[data-slot="mark"]')
+  const mark = screen.getByText("CYBERFOCUS").closest("p")!.querySelector('svg[data-slot="mark"]')
   expect(mark).toHaveAttribute("aria-hidden", "true")
   expect(mark).toHaveAttribute("viewBox", "-1.57 -12.5 65 65")
   // The path of the site's NordMark, letter for letter.
@@ -57,7 +57,7 @@ it("says what happened to the lines of the old copy", () => {
   expect(said("taken")).toContain("The lines and blocks from the old copy are here.")
   expect(said("kept")).toContain("The app already holds lines or blocks, so nothing was taken from the old copy.")
   expect(said("unread")).toContain("The old copy's lines could not be read, so nothing was taken.")
-  expect(said("moved")).toContain("The lines and blocks Deep Focus kept on this computer are here.")
+  expect(said("moved")).toContain("The lines and blocks CYBERFOCUS kept on this computer are here.")
 })
 
 it("lists the key for a new line and the keys for the end words", async () => {
@@ -82,7 +82,7 @@ it("has eight places in the rail, and marks the one in view", async () => {
   expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1)
   expect(within(nav).getByRole("link", { name: "Week" })).toHaveAttribute("aria-current", "page")
   expect(within(nav).getByRole("link", { name: "Today" })).not.toHaveAttribute("aria-current")
-  await waitFor(() => expect(document.title).toBe("Week · Deep Focus"))
+  await waitFor(() => expect(document.title).toBe("Week · CYBERFOCUS"))
 })
 
 it("goes to each place by its number, and never from inside a field", async () => {

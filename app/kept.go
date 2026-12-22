@@ -12,7 +12,7 @@ import (
 )
 
 // The panel's lines, blocks and music live in the browser that shows it. The program keeps the newest copy it was
-// sent, so a window that holds nothing takes it up: Deep Focus' own window after a tab, a browser whose data was
+// sent, so a window that holds nothing takes it up: CYBERFOCUS' own window after a tab, a browser whose data was
 // cleared. The program reads only the filed blocks' numbers of it (for the record), and no report or diagnostics file is made from it.
 
 func (a *App) keptFile() string { return filepath.Join(a.dir, "state.json") }

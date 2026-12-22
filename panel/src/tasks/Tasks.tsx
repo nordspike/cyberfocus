@@ -1,4 +1,5 @@
 import { RefreshCw } from "lucide-react"
+import { AnimatePresence, motion } from "motion/react"
 import { useState } from "react"
 import type { FormEvent } from "react"
 
@@ -8,6 +9,7 @@ import { SILENT, useAsked } from "@/api/program"
 import type { Ask, Reach } from "@/api/program"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { soft } from "@/lib/motion"
 import { cleanText, dayKey, dayStart, plural, shortDay, stamp } from "@/lib/time"
 import { Absent, Page } from "@/shell/Page"
 import { LINE_MAX, LINES_MAX } from "@/state/reduce"
@@ -63,7 +65,7 @@ export function Tasks({ ask, reach, lines, now, dispatch, notify }: Props) {
       .then((a) => {
         const error = (a.data as { error?: unknown } | null)?.error
         if (a.ok) take(a.data as TaskList)
-        else notify(typeof error === "string" ? error : "Deep Focus could not do that.")
+        else notify(typeof error === "string" ? error : "CYBERFOCUS could not do that.")
       })
       .catch(() => notify(SILENT))
       .finally(() => setBusy(false))
@@ -75,7 +77,7 @@ export function Tasks({ ask, reach, lines, now, dispatch, notify }: Props) {
       .then((a) => {
         const error = (a.data as { error?: unknown } | null)?.error
         if (a.ok) setOpen(a.data as OneTask)
-        else notify(typeof error === "string" ? error : "Deep Focus could not do that.")
+        else notify(typeof error === "string" ? error : "CYBERFOCUS could not do that.")
       })
       .catch(() => notify(SILENT))
       .finally(() => setBusy(false))
@@ -179,24 +181,27 @@ export function Tasks({ ask, reach, lines, now, dispatch, notify }: Props) {
       {data.tasks.length > 0 ? (
         <div className="grid gap-2">
           <p className={QUIET}>A click opens a task: its steps, its notes, and the tick when it is done.</p>
+          {/* A task ticked done leaves its row to the side as the list comes back (transitions.dev, list row exit). */}
           <ul aria-label="Open tasks" className="grid gap-1">
-            {data.tasks.map((t) => {
-              const there = onToday.has(cleanText(t.title, LINE_MAX))
-              const when = there ? "On Today" : due(t.due, now)
-              const inner = (
-                <>
-                  <span className="min-w-0 flex-1 break-words">{t.title}</span>
-                  <span className={cn("flex-none text-sm", when.endsWith("late") ? "font-semibold" : "text-muted-foreground")}>{when}</span>
-                </>
-              )
-              return (
-                <li key={t.id}>
-                  <button type="button" className={cn(ROW, "hover:bg-muted")} onClick={() => show(t.id)}>
-                    {inner}
-                  </button>
-                </li>
-              )
-            })}
+            <AnimatePresence initial={false}>
+              {data.tasks.map((t) => {
+                const there = onToday.has(cleanText(t.title, LINE_MAX))
+                const when = there ? "On Today" : due(t.due, now)
+                const inner = (
+                  <>
+                    <span className="min-w-0 flex-1 break-words">{t.title}</span>
+                    <span className={cn("flex-none text-sm", when.endsWith("late") ? "font-semibold" : "text-muted-foreground")}>{when}</span>
+                  </>
+                )
+                return (
+                  <motion.li key={t.id} {...soft("row")}>
+                    <button type="button" className={cn(ROW, "hover:bg-muted")} onClick={() => show(t.id)}>
+                      {inner}
+                    </button>
+                  </motion.li>
+                )
+              })}
+            </AnimatePresence>
           </ul>
         </div>
       ) : (

@@ -73,7 +73,7 @@ function Room({ status, ask, extension, own, keys, onStart, onBack }: Pick<Props
       const n = (a?.data as { asked?: number } | null)?.asked ?? 0
       setSaid(`Asked ${n} to close. An app that hides in the tray is made to end 10 seconds later.`)
     } catch {
-      setSaid("Deep Focus does not answer, so nothing was closed.")
+      setSaid("CYBERFOCUS does not answer, so nothing was closed.")
     }
   }
   const onKeyDown = (e: KeyboardEvent) => {
@@ -124,7 +124,7 @@ function Room({ status, ask, extension, own, keys, onStart, onBack }: Pick<Props
       )}
       {said && <p role="status">{said}</p>}
       <div className={ROW}>
-        <Button ref={go} size="lg" onClick={onStart}>
+        <Button ref={go} size="lg" data-motion="press" onClick={onStart}>
           <Play />
           Start
           {cap(keys, "Enter")}

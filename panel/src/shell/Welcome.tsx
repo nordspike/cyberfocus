@@ -37,7 +37,7 @@ export function Welcome({ program }: { program: Program }) {
       >
         <DialogTitle className="flex items-center gap-2 text-lg font-semibold">
           <Mark className="size-5" />
-          Deep Focus on this computer
+          CYBERFOCUS on this computer
         </DialogTitle>
         <p>It closes the sites and apps on your list while a block runs, so the hour goes to one step.</p>
         <p>

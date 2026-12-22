@@ -55,7 +55,7 @@ func portOf(t *testing.T, raw string) int {
 	return port
 }
 
-// before8Dec is the copy that knew no request to end: it answers as Deep Focus and names no build.
+// before8Dec is the copy that knew no request to end: it answers as CYBERFOCUS and names no build.
 func before8Dec() *httptest.Server {
 	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Deep-Focus", "1")
@@ -68,7 +68,7 @@ func before8Dec() *httptest.Server {
 func TestLookTellsWhoAnswers(t *testing.T) {
 	port, srv := serving(t, 0, "b1")
 	if who, build := look(home(port)); who != up || build != "b1" {
-		t.Errorf("Deep Focus runs: look = %d %q", who, build)
+		t.Errorf("CYBERFOCUS runs: look = %d %q", who, build)
 	}
 	srv.Close()
 	if who, _ := look(home(port)); who != down {
@@ -134,7 +134,7 @@ func TestReady(t *testing.T) {
 		old := before8Dec()
 		defer old.Close()
 		err := ready(old.URL+"/", portOf(t, old.URL), "new", never)
-		if err == nil || !strings.Contains(err.Error(), "older Deep Focus") || started != 0 {
+		if err == nil || !strings.Contains(err.Error(), "older CYBERFOCUS") || started != 0 {
 			t.Fatalf("err %v, started %d times", err, started)
 		}
 		if who, _ := look(old.URL + "/"); who != up {

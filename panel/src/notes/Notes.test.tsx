@@ -53,7 +53,7 @@ it("lists what is written down, newest first, with the newest open", async () =>
   expect(screen.getByRole("textbox", { name: "Note" })).toHaveValue("price last")
   expect(screen.getByText("Tuesday 8 December, 09:55")).toBeInTheDocument()
   // The window's name is what the record may see of it: it never carries a note's words.
-  expect(document.title).toBe("Notes · Deep Focus")
+  expect(document.title).toBe("Notes · CYBERFOCUS")
   expect(screen.getByText("Kept on this computer only. No part of the record, and in no report.")).toBeInTheDocument()
 })
 
@@ -339,7 +339,7 @@ it("says when a note was not saved, keeps the words on the page, and sends them 
   program.down = true
   await user.type(field, " more")
   expect(await screen.findByRole("alert", {}, SLOW)).toHaveTextContent(
-    "Deep Focus on this computer does not answer. Not saved yet: what you wrote stays on this page and is sent again every few seconds."
+    "CYBERFOCUS on this computer does not answer. Not saved yet: what you wrote stays on this page and is sent again every few seconds."
   )
   expect(field).toHaveValue("Kept more")
   program.down = false
@@ -468,5 +468,5 @@ it("says in an empty note how a picture gets in, and how many files it could not
 it("has no notebook where no program serves the page", () => {
   window.location.hash = "#notes"
   render(<App storage={memoryStorage()} clock={() => start} ask={null} />)
-  expect(screen.getByText("This page is not served by the Deep Focus app, so there is no notebook here.")).toBeInTheDocument()
+  expect(screen.getByText("This page is not served by the CYBERFOCUS app, so there is no notebook here.")).toBeInTheDocument()
 })
