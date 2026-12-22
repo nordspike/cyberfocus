@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: -apple-system, "Segoe UI", system-ui, sans-serif;
+  /* Nothing on a screen is smaller than 0.87 rem (13 px). */
+  --text-xs: 0.87rem;
+  --text-sm: 0.87rem;
+  --text-lg: 1.1rem;
+  --text-2xl: 1.7rem;
+  --text-3xl: 2rem;
+  /* 820 px: under it the rail lies across the top. */
+  --breakpoint-wide: 51.25rem;
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/*
+  White on black only, and no switch to anything else. Three greys and no more:
+  quiet text, the outline of a control, and hairlines.
+  <html> carries the class "dark" for the kit's own parts.
+*/
+:root {
+  --bg: #000;
+  --fg: #fff;
+  --quiet: #a8a8a8;
+  --control: #8a8a8a;
+  --line: #3a3a3a;
+
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--bg);
+  --card-foreground: var(--fg);
+  --popover: var(--bg);
+  --popover-foreground: var(--fg);
+  --primary: var(--fg);
+  --primary-foreground: var(--bg);
+  --secondary: var(--bg);
+  --secondary-foreground: var(--fg);
+  --muted: var(--line);
+  --muted-foreground: var(--quiet);
+  --accent: var(--line);
+  --accent-foreground: var(--fg);
+  --destructive: var(--fg);
+  --border: var(--line);
+  --input: var(--control);
+  --ring: var(--fg);
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    @apply font-sans;
+  }
+  body {
+    line-height: 1.45;
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  /* One focus ring everywhere: 2 px, solid, in the text colour. It replaces the kit's soft halo. */
+  :focus-visible {
+    outline: 2px solid var(--foreground) !important;
+    outline-offset: 2px !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+  }
+  /* A heading that only receives the focus after a move shows no ring. */
+  [tabindex="-1"]:focus-visible {
+    outline: none !important;
+  }
+  /* A note's own text: the caret is its mark, as on a sheet of paper. A ring would box every paragraph he writes in. */
+  [data-note-text]:focus-visible {
+    outline: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* The glow at a block's end: up fast, gone in a second. Not shown where less motion is asked for (Reward.tsx). */
+@keyframes glow {
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

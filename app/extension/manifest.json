@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Deep Focus",
+  "version": "0.1.0",
+  "description": "Sends tabs on closed sites back while Deep Focus has them closed, and tells Deep Focus on this computer which site is in front. It talks to this computer only.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw7fflXCi4kRMOnCW2eoqMuoxo5y6PTOU+dP+guSFrjsNzJ89C5eQxeLRcoaJP4Wn6HUcta87qkWmmfSRKK3DmIo1mxT4fSm4TRCUEp/AcPOAu2zZlYNizC07Ul7/M8YKXBp0e639TyMcxz+UZcIb2rayNQsNDBR7fZQ7TwjPfGPYbYuSTElxZv6w6e0doPDjG7+9ydGqR8O6UVIqfMPKw2SlI/RlkLsLs89vmNMeSX75H1GxVw+NcqbQ4LnGhp2LWTUL+teMffvSPv+IpgZJ1pecgqyiPOU3+GnJ8PNpZgsWywK/ljAiJLau7KDaXz0mnhNKNWQ3xsY5DJzQGEv9zwIDAQAB",
+  "minimum_chrome_version": "120",
+  "permissions": ["tabs", "alarms"],
+  "host_permissions": ["http://127.0.0.1:47800/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["http://127.0.0.1:47800/*"], "js": ["panel.js"], "run_at": "document_start" }]
+}
