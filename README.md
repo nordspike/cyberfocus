@@ -1,43 +1,52 @@
 # CYBERFOCUS
 
-**Open it. A focus block starts. Your distractions close.**
+**Write one thing. Lock it. Your distractions close until the time you set.**
 
-For macOS and Windows. **€8.88 once**, every update included. No account, no cloud.
+A focus app for macOS and Windows. **€8.88 once**, every update included. No account. No cloud.
+
+[Get CyberFocus](https://nordspike.com/cyberfocus) · [Try a block in the browser](https://nordspike.com/cyberfocus#try)
+
+![The Today screen in CyberFocus](preview/today.webp)
 
 ## Start in 3 steps
 
 1. **Buy and download** at https://nordspike.com/cyberfocus (card or Apple Pay). The
    download page picks your system. Bought before? https://nordspike.com/cyberfocus/restore
 2. **Open it.** macOS: unzip, drag `CyberFocus.app` to Applications, right-click it, Open
-   (the build is unsigned). Windows: unzip, run `CyberFocus.exe`.
-3. **Press Enter four times.** A short tour lights up the screen; its last Enter starts
-   your first 60 minute block.
+   (the build is unsigned). Windows: unzip, run `CyberFocus.exe` (More info, then Run anyway).
+3. **Press Enter through the tour.** Its last Enter starts your first 60 minute block.
 
-From then on a block starts each time CyberFocus opens. Settings, On opening, turns that off.
+## What it does
 
----
+- **One thing, written down.** Write the step. Pick 25, 50 or 90 minutes. Start.
+- **A lock you choose.** Leave it off and End stops the block. Turn it on and quitting the
+  app or restarting the computer opens nothing. The way out is a sentence you type and a
+  five minute wait. Four hours is the longest lock, and it can be taken back in its first minute.
+- **Closes the list.** 43 sites are on the list when you install it, with ready packs for
+  video, social, news, games and shopping. Listed apps are asked to quit.
+- **Works in your browser.** macOS: Brave, Chrome, Edge, Vivaldi, Opera and Safari.
+  Windows: every browser through a local proxy gate.
+- **Counts the week.** Active time, time in blocks, idle time, hours by app and site, and
+  a streak. Save the week as a report.
+- **Stays yours.** No account and no server of ours. The record is a folder on your
+  computer, and recording is off until you switch it on.
 
-## What is in it
+![The block screen: a cube filling, 18 minutes left and the current step](preview/block.webp)
 
-Eight screens, one local panel, white on black:
+![A site closed during a block: You are on a CyberFocus mission](preview/mission.webp)
 
-| Screen | What it does |
-|---|---|
-| **Today** | The block, the full-screen break, three lines for the day |
-| **Week** | Where the time went, hourly rows, the saved Sunday report |
-| **Blocking** | The site and app list; the gate that closes them |
-| **Music** | YouTube links per block type |
-| **Notes** | What is worth keeping; pictures paste in |
-| **Tasks** | Open tasks from your own CRM (read only) |
-| **Settings** | Start at login, updates, diagnostics, which copy runs |
-| **Guide** | The manual inside the app |
+![The Week screen: active time, time in blocks, and hours by app and site](preview/week.webp)
 
-**Updates:** Settings, Updates, Check now. Builds are unsigned for now and the app says so.
+## Blocking, by system
 
-**How blocking works:** macOS uses the browser extension plus the app. Windows uses
-a local proxy gate that closes the sites in every browser (no admin needed). The
-lock is soft by design: quit the app or switch the extension off and everything
-opens. A harder guard comes later.
+- **Windows:** the app gives Windows a local proxy script (`proxy.pac`). Only listed sites
+  go through the app. No admin rights. If the app stops outside a locked block, the script
+  fails open on purpose.
+- **macOS:** the app asks each browser to close listed tabs through Apple Events, after you
+  press Connect and your Mac asks once. Firefox cannot be asked, so it is closed whole
+  during a block, or you load the extension that comes with the app.
+- **The limit:** it asks for no administrator, so an administrator can take it apart. It is
+  built against the impulse of the next minute, not against you with an hour to spare.
 
 ## Your data
 
@@ -46,36 +55,38 @@ Block list, hourly record, notes and settings stay on your machine:
 - macOS: `~/Library/Application Support/Deep Focus` (path kept for existing installs)
 - Windows: `%LocalAppData%\Deep Focus`
 
-Music comes from YouTube and tasks come from the CRM you point it at. Nothing goes
-to NordSpike. See [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
+Music plays from YouTube. Tasks come from the CRM you point it at. Nothing goes to
+NordSpike. See [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
 
-## Build from source
+## What is in this repository
 
-Requirements: Go 1.27+ (stdlib only), Node 20+ for the panel.
+This repository holds the source of **version 0.2.0**, the first public version, under
+AGPL-3.0. The app on sale is **0.5.0** and adds the locked block, the streak, Safari and
+Chromium browsers over Apple Events, shared setups, playlists and pinned notes. The source
+of newer versions is not public.
+
+Build 0.2.0 from source (Go 1.27+ stdlib only, Node 20+ for the panel):
 
 ```bash
-cd panel && npm ci && npm run build   # builds panel/dist/index.html
+cd panel && npm ci && npm run build
 cp panel/dist/index.html app/panel.html
 cd ../app && go run ./icon && go test ./... && go build -o cyberfocus .
 ```
 
-Release artifacts (CI or local): `sh scripts/build_release.sh v1.0.0` builds
-`darwin-arm64`, `darwin-amd64`, `windows-amd64` zips plus `SHA256SUMS` in `dist/`.
-
 ## Licence and price
 
-- **Source: AGPL-3.0.** Use it, audit it, modify it, self-host it.
-- **Prebuilt app: €8.88 once** at https://nordspike.com/cyberfocus. No subscription,
-  every update included. The source stays public, so you can build it yourself.
-- **Commercial licence** (for teams that cannot use AGPL): `info@nordspike.com`.
+- **This source (v0.2.0): AGPL-3.0.** Use it, audit it, modify it, self-host it.
+- **Current prebuilt app (v0.5.0): €8.88 once** at https://nordspike.com/cyberfocus. No
+  subscription. Every new version comes from the same download page.
+- **Commercial licence** for teams that cannot use AGPL: `info@nordspike.com`.
 
 ## Status
 
-Used daily on Windows and macOS by the authors. Issues and pull requests welcome.
-Planned: Pro extras, signed builds, a harder guard. Not here yet: cloud sync and
-team reports.
+Used daily on macOS and Windows by the authors. Issues and pull requests welcome.
+
+Not here yet: signed builds, cloud sync, team reports, Linux.
 
 ---
 
-*CyberFocus was previously called Deep Focus. The app's local data folder keeps the
-old name so existing data is not lost.*
+*CyberFocus was previously called Deep Focus. The app's local data folder keeps the old
+name so existing data is not lost.*
